@@ -29,8 +29,10 @@ ul{list-style:none;margin-top:24px}li{display:grid;grid-template-columns:120px m
 .rise{display:inline-block;animation:rise .7s both cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;translate:0 .5em}}
 .js .up{opacity:0;translate:0 40px;transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}.js .up.in{opacity:1;translate:0 0}
 @media(max-width:760px){header,.cards,li,.story{grid-template-columns:minmax(0,1fr)}.shot{order:-1;width:calc(100% - 16px);max-width:420px}h1{font-size:clamp(40px,11.5vw,60px)}header p{font-size:18px}.n{gap:10px}article:first-child .pic img{aspect-ratio:16/10}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .up{opacity:1;translate:none}}
-</style></head><body>
+html:not(.motion) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html:not(.motion) .row+.row{display:none}html:not(.motion) .row div{width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-inline:14px}html:not(.motion) .row img{width:100%;margin:0}html:not(.motion) .row img:nth-child(n+4){display:none}
+#motion{position:fixed;right:14px;bottom:14px;z-index:9;font:600 15px Figtree,system-ui,sans-serif;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:99px;padding:10px 18px;cursor:pointer}
+</style><script>(()=>{let v;try{v=localStorage.getItem('motion')}catch(e){}if(v?v==='on':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')})()</script></head><body>
 <nav class="w" aria-label="Main"><a href="#top">Shazib Siddique</a><a href="#work">Proof</a><a href="#path">Progress</a><a href="#contact">Contact</a></nav>
 <header class="w" id="top"><div><h1><span class="rise" style="animation-delay:0.00s">I</span> <span class="rise" style="animation-delay:0.09s">put</span> <span class="rise" style="animation-delay:0.18s">games</span> <span class="rise" style="animation-delay:0.27s">on</span> <span class="rise" style="animation-delay:0.36s">air</span> <span class="rise" style="animation-delay:0.45s">and</span> <span class="rise" style="animation-delay:0.54s">businesses</span> <em class="rise" style="animation-delay:0.63s">online.</em></h1><p>I'm Shazib Siddique, Sports Information Assistant at Brooklyn College Athletics. I work live broadcasts and build websites in Brooklyn.</p></div>
 <figure class="shot"><div class="ph"><img src="field.jpg" alt="Shazib Siddique on the Brooklyn College field at night, wearing a Bulldogs vest"></div><figcaption>On the field at Brooklyn College</figcaption></figure></header>
@@ -42,7 +44,9 @@ ul{list-style:none;margin-top:24px}li{display:grid;grid-template-columns:120px m
 <section id="path"><div class="w story"><figure><div class="ph"><img src="bridge.jpg" alt="Shazib Siddique on the Brooklyn Bridge at sunset"></div></figure><div><h2>How far I've come</h2><ul><li><b>June 2022</b><span>Started at Brooklyn College Athletics while studying economics.</span></li><li><b>May 2024</b><span>Earned a BBA in Economics, then a General Assembly software engineering certificate.</span></li><li><b>2025</b><span>Completed AWS re/Start at Per Scholas and became an AWS Certified Cloud Practitioner.</span></li><li><b>2026</b><span>Became Sports Information Assistant: live broadcasts, the athletics website and purchasing.</span></li></ul></div></div></section></main>
 <footer id="contact"><div class="w"><h2>Hiring for broadcast or technical operations? Let's talk.</h2><p class="big"><a href="mailto:siddiqueshazib5@gmail.com">siddiqueshazib5@gmail.com</a></p><p class="big"><a href="tel:+16468010626">(646) 801-0626</a></p></div></footer>
 <script>
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const root=document.documentElement,btn=document.createElement('button');btn.id='motion';btn.type='button';btn.textContent=root.classList.contains('motion')?'Pause motion':'Play motion';document.body.append(btn);
+btn.onclick=()=>{const on=!root.classList.contains('motion');try{localStorage.setItem('motion',on?'on':'off')}catch(e){}root.classList.toggle('motion',on);btn.textContent=on?'Pause motion':'Play motion';if(!on)document.querySelectorAll('.up').forEach(e=>e.classList.add('in'))};
+if(root.classList.contains('motion')){
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('article,.code,h2,li').forEach(e=>{e.classList.add('up');io.observe(e)});

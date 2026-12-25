@@ -19,7 +19,7 @@ export default function Home() {
           <p className="actions"><a className="btn light" href="#work">Explore my work</a><a className="btn line" href="#contact">Work with me</a></p>
           <p className="more"><Link href="/resume">View resume</Link><a href={`mailto:${site.email}`}>Contact me</a></p>
         </div>
-        <div className="me"><Image src="/me-cut.webp" alt={site.name} width={488} height={803} priority sizes="(max-width:760px) 74vw, 40vw" /></div>
+        <div className="me"><Image src="/me-v2.webp" alt={site.name} width={488} height={803} priority sizes="(max-width:760px) 74vw, 40vw" /></div>
       </section>
 
       <div className="names"><ul aria-label="Organizations and sites I have worked on">{[0, 1].flatMap((k) => names.map((n) => <li key={k + n} aria-hidden={k === 1 || undefined}>{n}</li>))}</ul></div>

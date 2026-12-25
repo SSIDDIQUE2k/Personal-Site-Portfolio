@@ -12,10 +12,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/services", destination: "/#price", permanent: false },
+      { source: "/services", destination: "/#work", permanent: false },
       { source: "/portfolio/:path*", destination: "/#work", permanent: false },
       { source: "/experience/:path*", destination: "/resume", permanent: false },
-      { source: "/contact", destination: "/#talk", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
     ];
   },
   async headers() {

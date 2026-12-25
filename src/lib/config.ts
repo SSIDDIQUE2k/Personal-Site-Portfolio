@@ -7,7 +7,7 @@ export const siteConfig = {
   title: "Shazib Siddique — Operations & Administrative Professional (NYC)",
   description:
     "Operations and administrative professional based in Brooklyn, NY. Event coordination, systems reliability, workflow optimization, and documented results for NYC/NJ organizations.",
-  url: "https://shazibs.com", // ← update before deploy
+  url: "https://www.ssiddique2k.com",
   location: "Brooklyn, NY",
   locationServed: "NYC + NJ",
 
@@ -17,8 +17,8 @@ export const siteConfig = {
   phoneHref: "tel:+16468010626",
 
   // ── Social / External Links ──────────────────────────────────────────────
-  linkedin: "https://linkedin.com/in/shazib-siddique", // ← update
-  github: "https://github.com/shazib-siddique",         // ← update
+  linkedin: "",
+  github: "https://github.com/SSIDDIQUE2k",
 
   // ── Design Tokens ────────────────────────────────────────────────────────
   accentColor: "#5F9EA0", // cadetblue

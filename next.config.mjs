@@ -1,41 +1,40 @@
 /** @type {import('next').NextConfig} */
+const csp = [
+  "default-src 'self'",
+  "img-src 'self' data:",
+  "style-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+  "form-action 'self' mailto:",
+].join("; ");
+
 const nextConfig = {
-  pageExtensions: ["js", "jsx", "ts", "tsx"],
-  compress: true,
   poweredByHeader: false,
-  images: {
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: [],
-  },
-  async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/home.html" }] };
-  },
+  images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
+    // Old addresses keep working.
     return [
-      { source: "/services", destination: "/#work", permanent: false },
-      { source: "/portfolio/:path*", destination: "/#work", permanent: false },
-      { source: "/experience/:path*", destination: "/resume", permanent: false },
-      { source: "/contact", destination: "/#contact", permanent: false },
-    ];
+      ["/home.html", "/"],
+      ["/services", "/#services"],
+      ["/contact", "/#contact"],
+      ["/portfolio/:path*", "/#work"],
+      ["/experience/:path*", "/#experience"],
+    ].map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "X-XSS-Protection", value: "1; mode=block" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        ],
-      },
-      {
-        source: "/_next/static/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-    ];
+    return [{
+      source: "/(.*)",
+      headers: [
+        { key: "Content-Security-Policy", value: csp },
+        { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      ],
+    }];
   },
 };
 

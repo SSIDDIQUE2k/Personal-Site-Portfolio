@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <circle cx="256" cy="256" r="256" fill="#000000"/>
-  <text x="256" y="280" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="360" fill="#FFFFFF">S</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14463a"/><text x="32" y="43" font-family="Arial,sans-serif" font-size="30" font-weight="800" text-anchor="middle" fill="#efc48f">S2</text></svg>

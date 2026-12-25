@@ -7,6 +7,17 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [],
   },
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/home.html" }] };
+  },
+  async redirects() {
+    return [
+      { source: "/services", destination: "/#price", permanent: false },
+      { source: "/portfolio/:path*", destination: "/#work", permanent: false },
+      { source: "/experience/:path*", destination: "/resume", permanent: false },
+      { source: "/contact", destination: "/#talk", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

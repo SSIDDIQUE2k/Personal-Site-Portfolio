@@ -340,6 +340,15 @@ export const factChecks = [
 export type Job = { when?: string; whenPending?: string; title: string; org: string; place: string; points: string[]; todo?: string };
 export const experience: Job[] = [
   {
+    when: "September 2023 to now",
+    title: "Accounting Apprentice",
+    org: "Accounting Standards Inc.",
+    place: "Brooklyn, NY",
+    points: [
+      "Support bookkeeping, financial documentation and office administration using QuickBooks and Excel.",
+      "Organize client records and accounting documentation, reconcile transactions and track filing deadlines.",
+    ],
+  },  {
     when: "June 2026",
     title: "Election Field Technician (seasonal)",
     org: "KNOWiNK, supporting the NYC Board of Elections",
@@ -369,16 +378,7 @@ export const experience: Job[] = [
     points: [],
     todo: "No duties are on record. Add one or two lines, or leave it as a title only.",
   },
-  {
-    when: "September 2023 to now",
-    title: "Accounting Apprentice",
-    org: "Accounting Standards Inc.",
-    place: "Brooklyn, NY",
-    points: [
-      "Support bookkeeping, financial documentation and office administration using QuickBooks and Excel.",
-      "Organize client records and accounting documentation, reconcile transactions and track filing deadlines.",
-    ],
-  },
+
 ];
 
 export const education: { name: string; detail: string; todo?: string }[] = [
@@ -474,8 +474,8 @@ export type Broadcast = { id: string; title: string; date: string; era: "before"
 export const broadcasts: Record<string, Broadcast> = {
   hunter2020: { id: "_g9-wB0m2fE", title: "Men's basketball vs. Hunter", date: "January 31, 2020", era: "before", note: "Before Shazib joined. Pre-pandemic production.", max: "720p" },
   ccny2022: { id: "UPXgKalgBI0", title: "Men's basketball vs. CCNY", date: "January 19, 2022", era: "before", note: "Before Shazib joined (June 2022).", max: "720p" },
-  ccny2026: { id: "kF6XfCAutco", title: "CUNYAC semifinal: Brooklyn vs. CCNY", date: "February 25, 2026", era: "after", note: "Brooklyn College Athletics broadcast, after Shazib joined.", max: "1080p" },
-  jj2026: { id: "hEYMVsnL5kA", title: "CUNYAC women's semifinal: Brooklyn vs. John Jay", date: "February 25, 2026", era: "after", note: "Brooklyn College Athletics broadcast, after Shazib joined.", max: "1080p" },
+  ccny2026: { id: "kF6XfCAutco", title: "CUNYAC semifinal: Brooklyn vs. CCNY", date: "February 25, 2026", era: "after", note: "Produced by Shazib as the only operator.", max: "1080p" },
+  jj2026: { id: "hEYMVsnL5kA", title: "CUNYAC women's semifinal: Brooklyn vs. John Jay", date: "February 25, 2026", era: "after", note: "Produced by Shazib as the only operator.", max: "1080p" },
 };
 
 export type Moment = { label: string; before?: { t: number; text: string }; after?: { t: number; text: string } };

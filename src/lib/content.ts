@@ -1,17 +1,29 @@
 // All site copy lives here. Edit this file to update text, projects and services.
+//
+// See "Verification" below: unconfirmed claims are left out of normal builds.
+
 export const site = {
   brand: "SSIDDIQUE2K",
   name: "Shazib Siddique",
-  role: "Technical Producer & Web Developer",
+  role: "Technical Producer, Web & Software Developer",
   url: "https://www.ssiddique2k.com",
   description:
-    "Shazib Siddique (SSIDDIQUE2K) is a technical producer and web developer in Brooklyn, New York: live sports broadcast production and business websites.",
+    "Shazib Siddique (SSIDDIQUE2K) is a technical producer and web and software developer in Brooklyn, New York: live sports and event production, business websites and software.",
   email: "siddiqueshazib5@gmail.com",
   phone: "(646) 801-0626",
   phoneHref: "tel:+16468010626",
   github: "https://github.com/SSIDDIQUE2k",
+  emailTodo: "Your resumes have used both siddiqueshazib4@gmail.com and siddiqueshazib5@gmail.com. Confirm which one you check.",
+  linkedin: { href: "https://www.linkedin.com/in/shazib-siddique", pending: undefined as string | undefined },
   youtube: "https://www.youtube.com/@brooklyncollegebulldogs",
 };
+
+// The three paths from the homepage. Order matters: it is the order shown.
+export const doors = [
+  { label: "View Professional Experience", href: "/experience", text: "Operations, procurement, technology and broadcast production at Brooklyn College Athletics." },
+  { label: "Website & Software Services", href: "/websites", text: "Websites and web tools for small businesses, quoted per project." },
+  { label: "Live Production Services", href: "/live-production", text: "Live sports and event broadcasts: switching, audio, graphics and streaming." },
+];
 
 export type Shot = { src: string; alt: string; w: number; h: number };
 export type Project = {
@@ -19,6 +31,7 @@ export type Project = {
   title: string;
   kind: string;
   summary: string;
+  group: "production" | "web" | "software";
   cover: Shot;
   phone?: Shot;
   overview: string;
@@ -29,7 +42,15 @@ export type Project = {
   solution: string;
   outcomes: string[];
   note?: string;
+  todo?: string;
   links: { label: string; href: string }[];
+  gallery?: Shot[];
+  /** Before-and-after pairs; `live` says whether the redesign is published. */
+  redesigns?: { page: string; live: boolean; before: Shot; after: Shot; beforeLabel: string; afterLabel: string }[];
+  /** Work done as an employee; listed under that job on the resume rather than as a project. */
+  employer?: boolean;
+  /** A clip in /public, e.g. { src: "/work/reel.mp4", poster: "/work/reel.jpg", caption: "..." }. Shown only when set. */
+  video?: { src: string; poster: string; caption: string };
 };
 
 const shot = (file: string, alt: string, w: number, h: number): Shot => ({ src: `/work/${file}.jpg`, alt, w, h });
@@ -38,113 +59,479 @@ export const projects: Project[] = [
   {
     slug: "athletics-broadcasts",
     title: "Brooklyn College Athletics broadcasts",
-    kind: "Technical production",
-    summary: "Audio, technical producing, switching and streaming support for college sports.",
+    kind: "Live production",
+    group: "production",
+    summary: "More than 60 live events a year for the Brooklyn College Bulldogs: switching, audio, graphics and the stream.",
     cover: shot("broadcast", "Shazib Siddique on the Brooklyn College field at night", 1100, 1375),
     overview: "Live game broadcasts for the Brooklyn College Bulldogs athletics program.",
-    challenge: "A live game happens once. Audio, picture or stream problems have to be found and fixed while it is on air.",
-    role: ["Audio", "Technical producing", "Production switcher", "Communication with the FloSports team", "Troubleshooting"],
-    tech: ["vMix", "OBS Studio", "FloSports", "Hudl Focus"],
+    challenge: "A live game happens once. Picture, sound, scoreboard and stream all have to work, and problems have to be found and fixed while the game is on air.",
+    role: [
+      "Operating the broadcast, usually alone: cameras in, switching, audio, graphics and the stream out",
+      "Building productions in vMix and OBS Studio",
+      "Bringing in a scoreboard camera over SDI and keeping it in sync with the main Hudl camera",
+      "Streaming games through FloSports and FloCollege since 2026",
+      "Finding and fixing faults during live games",
+    ],
+    tech: ["vMix", "OBS Studio", "Hudl Focus", "FloSports", "SDI", "Blackmagic converters"],
     solution: "Games are produced and streamed live, with past games on the program's YouTube channel.",
-    outcomes: ["I produce more than 60 live events a year."],
-    note: "The broadcasts and the channel belong to Brooklyn College Athletics and are a team effort. The list above is my part.",
+    outcomes: ["More than 60 live events a year."],
+    note: "The broadcasts and the channel belong to Brooklyn College Athletics. The list above is my part.",
+    todo: "Replace the selfie with a photo at the switcher or a still from a broadcast, and add a 30 to 60 second clip you are allowed to show.",
     links: [{ label: "Bulldogs channel on YouTube", href: site.youtube }],
+  },
+  {
+    slug: "athletics-website",
+    title: "Brooklyn College Athletics website",
+    kind: "Web operations at Brooklyn College",
+    employer: true,
+    group: "web",
+    summary: "Redesigns of the department's pages: Recreation Center, Intramurals and Athletic History are live, and five more are built and ready.",
+    cover: shot("bc-recreation", "Brooklyn College Recreation Center page with facility hours", 1000, 1171),
+    overview: "I redesign pages on the Brooklyn College Athletics site, which runs on the SIDEARM Sports CMS. Each is hand-built in HTML, CSS and JavaScript to work inside the CMS editor, and I keep the published ones up to date.",
+    challenge: "The CMS editor allows no gradients or shadows and re-writes markup it does not expect, which can break scripts saved through its visual toolbar. Some pages also had to be updated by staff without touching code.",
+    role: [
+      "Recreation Center (live): hours for every facility, the pool lane schedule, and holiday and closure dates, updated through the year",
+      "Intramurals (live): league schedule, how-to-join steps and the Instagram feed; built a manual bracket when the IMLeagues embed was blocked",
+      "Athletic History (live): a hub page and sport-by-sport pages driven by an admin table staff can edit without code, with a photo lightbox",
+      "Ready to publish: Facility Rentals, Hall of Fame, Athletic Training, Compliance and Membership Fees",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "SIDEARM Sports CMS", "MutationObserver", "Elfsight"],
+    process: [
+      "Pages go in through the editor's source view so the CMS does not corrupt the markup.",
+      "Script patterns were rewritten so the editor's re-serialization cannot break them.",
+      "A closures table that depended on JavaScript and failed to show on the live page was rebuilt as plain HTML and CSS.",
+      "The Instagram widget was fixed by moving its script into the page head.",
+    ],
+    solution: "Visitors get current hours, closures, schedules, rental terms and the program's history without calling the office, and staff can update parts of it without code.",
+    outcomes: ["Recreation Center, Intramurals and Athletic History are live on brooklyncollegeathletics.com (checked December 26, 2026).", "Five more redesigns are built and ready to publish."],
+    note: "The site belongs to Brooklyn College Athletics. These pages are my work within it.",
+    links: [
+      { label: "Recreation Center", href: "https://www.brooklyncollegeathletics.com/sports/2007/5/23/recsched.aspx" },
+      { label: "Intramurals", href: "https://www.brooklyncollegeathletics.com/sports/2007/5/23/intramurals.aspx" },
+      { label: "Athletic History", href: "https://www.brooklyncollegeathletics.com/sports/2007/3/11/Athletics%20History.aspx" },
+      { label: "Facility Rentals", href: "https://www.brooklyncollegeathletics.com/sports/2017/6/29/facility-rentals.aspx" },
+    ],
+    redesigns: [
+      { page: "Recreation Center", live: true, beforeLabel: "Earlier version", afterLabel: "Live now", before: shot("bc-rec-before", "Recreation Center page, earlier version", 720, 646), after: shot("bc-rec-after", "Recreation Center page, live now", 720, 646) },
+      { page: "Facility Rentals", live: false, beforeLabel: "Live now", afterLabel: "My redesign", before: shot("bc-rental-before", "Facility Rentals page, live now", 720, 646), after: shot("bc-rental-after", "Facility Rentals page, my redesign", 720, 646) },
+      { page: "Hall of Fame", live: false, beforeLabel: "Live now", afterLabel: "My redesign", before: shot("bc-hof-before", "Hall of Fame page, live now", 720, 646), after: shot("bc-hof-after", "Hall of Fame page, my redesign", 720, 646) },
+      { page: "Athletic Training", live: false, beforeLabel: "Live now", afterLabel: "My redesign", before: shot("bc-at-before", "Athletic Training page, live now", 720, 646), after: shot("bc-at-after", "Athletic Training page, my redesign", 720, 646) },
+      { page: "Compliance", live: false, beforeLabel: "Live now", afterLabel: "My redesign", before: shot("bc-comp-before", "Compliance page, live now", 720, 646), after: shot("bc-comp-after", "Compliance page, my redesign", 720, 646) },
+      { page: "Membership Fees", live: false, beforeLabel: "Live now", afterLabel: "My redesign", before: shot("bc-fees-before", "Membership Fees page, live now", 720, 646), after: shot("bc-fees-after", "Membership Fees page, my redesign", 720, 646) },
+    ],
+    gallery: [
+      shot("bc-intramurals", "Brooklyn College Intramurals page", 1000, 1171),
+      shot("bc-history", "Brooklyn College Athletic History hub page", 1000, 1171),
+    ],
+  },
+  {
+    slug: "accounting-standards",
+    title: "Accounting Standards Inc. website",
+    kind: "Website upgrade for a Brooklyn accounting firm",
+    employer: true,
+    group: "web",
+    summary: "An upgrade of the firm's Next.js site: clearer services, a tax deadline calendar, a document checklist and locked-down admin pages.",
+    cover: shot("acc-after", "Accounting Standards Inc. home page after the upgrade", 720, 646),
+    overview: "Accounting Standards Inc. is a tax, bookkeeping and payroll firm on Coney Island Avenue in Brooklyn. I upgraded its existing site instead of replacing it, keeping the firm's look and logo.",
+    challenge: "The site needed to tell visitors faster what the firm does and who runs it, give clients practical tools for tax season, and close gaps in how its admin pages and data were handled.",
+    role: [
+      "Rewrote the home page around the firm's services and its founder, with call and consultation buttons",
+      "Added a tax calendar with federal and New York dates that visitors can add to their own calendar",
+      "Added a document checklist, service pages, privacy and terms pages, and a page for broken links",
+      "Locked the admin routes, stopped tracking account data in the repository and updated Next.js",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Resend", "Neon Postgres"],
+    process: [
+      "Read through the existing code and ran it locally before changing anything.",
+      "Upgraded the current design instead of starting over, after comparing both approaches.",
+      "Kept every change local for the owner to preview before anything goes live.",
+    ],
+    solution: "Visitors see the firm's services, the next tax deadline and how to book within the first screen, and clients get a calendar and checklist they can use during tax season.",
+    outcomes: ["The upgrade is built and ready for the owner's approval. The live site has not changed yet."],
+    todo: "Confirm the firm is fine with showing this work, and whether you also built the original site.",
+    links: [],
+    redesigns: [
+      { page: "Home page", live: false, beforeLabel: "Live now", afterLabel: "My upgrade", before: shot("acc-before", "Accounting Standards home page, live now", 720, 646), after: shot("acc-after", "Accounting Standards home page, my upgrade", 720, 646) },
+    ],
+    gallery: [shot("acc-calendar", "Accounting Standards tax calendar page", 720, 787)],
   },
   {
     slug: "david-and-sons-barbershop",
     title: "David & Sons Barbershop",
     kind: "Business website",
-    summary: "A barbershop site with services, prices, reviews and online booking.",
+    group: "web",
+    summary: "A barbershop site with services, prices, reviews and Booksy booking, moved to accounts the owner controls.",
     cover: shot("david", "David & Sons Barbershop home page", 981, 1576),
     phone: shot("david-phone", "David & Sons Barbershop on a phone", 378, 2100),
     overview: "A one-page website for a family barbershop on Cortelyou Road in Brooklyn.",
-    challenge: "Customers need to see services and prices, read reviews and book a chair from a phone.",
-    role: ["Rebuilt the website", "Connected Booksy booking", "Added customer reviews", "Deployed it"],
-    tech: ["HTML", "CSS", "JavaScript", "Booksy", "Featurable reviews", "Cloudflare Pages", "GitHub"],
+    challenge: "Customers need to see services and prices, read reviews and book a chair from a phone. The old site was tied to an account the shop could no longer reach.",
+    role: ["Rebuilt the website", "Connected Booksy booking", "Added customer reviews", "Moved the site to the shop's own GitHub and Cloudflare accounts"],
+    tech: ["HTML", "CSS", "JavaScript", "Booksy", "Cloudflare Pages", "GitHub"],
     process: ["Rebuilt the site in plain HTML, CSS and JavaScript with no build step.", "Matched services and prices to the shop's Booksy listing.", "Set up automatic deployment from GitHub."],
-    solution: "A fast, simple site the shop can point customers to, with booking one tap away.",
-    outcomes: ["The site is live."],
+    solution: "A fast, simple site the shop owns and can point customers to, with booking one tap away.",
+    outcomes: ["Live at david-and-sons-barbershop.pages.dev, with Booksy booking and Google reviews on the page (checked December 26, 2026).", "Hosted on accounts the shop owns, so it no longer depends on anyone else's login."],
+    todo: "Add a one-line quote from David, and any result he has noticed (bookings, calls).",
     links: [{ label: "Open the live site", href: "https://david-and-sons-barbershop.pages.dev" }],
   },
   {
     slug: "nc-reset-remodeling",
     title: "N&C Reset Remodeling",
     kind: "Business website",
+    group: "web",
     summary: "A multi-page site for a commercial remodeling and retail services company.",
     cover: shot("nc", "N&C Reset Remodeling home page", 1000, 2292),
     phone: shot("nc-phone", "N&C Reset Remodeling on a phone", 390, 2600),
-    overview: "A company website for N & C Reset Remodeling Corp in Brooklyn, with home, about, services, careers and contact pages.",
+    overview: "A company website for N & C Reset Remodeling Corp in Brooklyn, a commercial remodeling and retail services company.",
+    challenge: "The site needed to present the company's services, take quote requests and list job openings.",
     role: ["Built the site (credited in its footer as SSIDDIQUE2k)"],
     tech: ["HTML", "CSS", "JavaScript", "Vercel"],
     solution: "Visitors can learn what the company does, request a quote or apply to join the team.",
-    outcomes: ["The site is live on the company's own domain."],
+    outcomes: ["Live on the company's own domain with seven pages: home, about, services, careers, contact, privacy and terms, and quote requests throughout (checked December 26, 2026)."],
+    todo: "Add a one-line quote from the company if they will give one. Confirm the challenge line matches what they asked for.",
     links: [{ label: "Open the live site", href: "https://www.ncresetremodeling.com" }],
   },
   {
     slug: "cyblime-cycling-club",
     title: "Cyblime Cycling Club",
     kind: "Website with interactive features",
+    group: "web",
     summary: "A Brooklyn cycling club site with a lap widget, a Strava club link and a ride card tool.",
     cover: shot("cyblime", "Cyblime Cycling Club home page", 1000, 1382),
     phone: shot("cyblime-phone", "Cyblime Cycling Club on a phone", 390, 1790),
     overview: "A website for a Brooklyn cycling club that welcomes riders of every level.",
-    role: ["Website development"],
-    tech: ["HTML", "CSS", "JavaScript", "Strava", "Railway"],
+    challenge: "The site needed to welcome riders of every level and connect them to the club's Strava group.",
+    role: ["Designed and built the site and its small Node.js server"],
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "Strava API", "Railway"],
+    process: [
+      "Club stats come from Strava through the server and are cached for a few minutes, so most visits do not wait on Strava.",
+      "Strava sign-in uses a one-time random code checked in constant time, which blocks forged sign-in links.",
+      "The ride card is built once and handed to the rider's own browser; no tokens or stats are stored on the server.",
+    ],
     solution: "A lap widget you can drag or drive from the keyboard, a link to the club's Strava page and a ride card built from a rider's own Strava data in their browser.",
-    outcomes: ["The site is live."],
+    outcomes: ["Live, with Strava sign-in for the ride card, the lap widget and the club's Strava link (checked December 26, 2026)."],
+    todo: "Confirm the challenge line matches what the club asked for.",
     links: [{ label: "Open the live site", href: "https://web-production-abb25.up.railway.app" }],
   },
   {
     slug: "osrs-coach",
     title: "OSRS Coach",
-    kind: "Software engineering",
-    summary: "A RuneLite plugin that reads your game account and suggests one clear next step.",
+    kind: "Software",
+    group: "software",
+    summary: "A Java plugin for the RuneLite game client that suggests one clear next step, with privacy controls and automated tests.",
     cover: shot("osrs", "OSRS Coach sidebar panel in mock mode", 242, 820),
-    overview: "A sidebar plugin for the RuneLite game client that gives beginner-friendly advice with source links. It never plays the game for you.",
+    overview: "A sidebar plugin for the RuneLite client for Old School RuneScape that gives beginner-friendly advice with source links. It never plays the game for you.",
     challenge: "New players get long, conflicting guides. They need one next step that fits their own account, without giving up their privacy.",
     role: ["Designed and built the plugin"],
     tech: ["Java", "RuneLite API", "Gradle", "Anthropic and OpenAI-compatible APIs", "OSRS Wiki API"],
     process: ["Every kind of account data sent to the AI can be switched off, and bank data is off by default.", "Retrieved web pages are treated as reference data, not instructions.", "The lookup loop is capped, and missing data is reported as unavailable, never as zero."],
     solution: "Answers give the step, the reason, what to bring, how to start and sources, with a clearly labeled mock mode for trying it without an API key.",
-    outcomes: ["The repository documents 44 automated tests."],
+    outcomes: ["74 automated tests in the repository.", "Submitted to the RuneLite Plugin Hub for review (pull request #18432)."],
     note: "The README notes it has not yet been verified against a logged-in game account.",
-    links: [{ label: "Read the code on GitHub", href: "https://github.com/SSIDDIQUE2k/-osrs-coach" }],
+    todo: "The code has 74 tests (checked December 26 against the latest commit); the plugin README still says 44. Update the README.",
+    links: [{ label: "Read the code on GitHub", href: "https://github.com/SSIDDIQUE2k/-osrs-coach" }, { label: "Plugin Hub submission", href: "https://github.com/runelite/plugin-hub/pull/18432" }],
   },
 ];
 
-export const services = [
-  ["Business websites", "Customers can find you, see what you offer and get in touch, on any phone."],
-  ["Website modernization", "An old or broken site is rebuilt so it looks current and is easy to change."],
-  ["Custom web applications", "A tool shaped around how your business works, not the other way round."],
-  ["Software solutions", "A focused program for a problem that off-the-shelf products handle badly."],
-  ["Workflow automation", "Repeated copy-and-paste work runs by itself, so your time goes to customers."],
-  ["Technical consulting", "A plain answer on what to build, buy or skip before you spend money."],
-  ["Maintenance and deployment", "Your site gets published, updated and fixed by someone who knows it."],
+// ---------------------------------------------------------------------------------------
+// Verification. Anything marked `pending` is an unconfirmed claim: it appears only in review
+// builds (NEXT_PUBLIC_REVIEW=1) and is left out of a normal build. `todo` marks verified text
+// that could be stronger; it never hides anything. `npm run readiness` lists both and fails
+// while any `pending` item remains.
+export const REVIEW = process.env.NEXT_PUBLIC_REVIEW === "1";
+export const shown = (x: { pending?: string }) => REVIEW || !x.pending;
+
+// Sources for career facts: Shazib's own Brooklyn College text (Nov 2026), his master career
+// prompt (Oct 2026) and his stated notes. No metric, title or duty beyond those is used.
+export const career = {
+  positioning: "Operations and technology professional with live broadcast production and software experience.",
+  targets: "Open to full-time roles in operations and administration, technology operations, procurement and project coordination, and live and broadcast production.",
+};
+
+export const bc = {
+  org: "Brooklyn College Athletics, City University of New York",
+  short: "Brooklyn College Athletics",
+  place: "Brooklyn, NY",
+  when: "June 2022 to now",
+  roles: [
+    { title: "Sports Information Assistant", note: "College Assistant title", when: "2026 to now", todo: "Add the month in 2026 you were appointed." },
+    { title: "Recreation Aide, Game Crew and Athletics Rental Supervisor", when: "since June 2022" },
+  ],
+  summary: "The business and the technical side of an athletics department: purchasing through CUNYBuy, technology operations, events and facilities, sports information and the website, and live broadcasts.",
+  // Shazib's five areas, in his order. `resume` lines are shorter versions of the same facts for the one-page PDF.
+  groups: [
+    {
+      name: "Procurement and administration",
+      points: [
+        "Process and track athletics purchases through CUNYBuy: software subscriptions, technology purchases, requisitions, vendor documentation, invoices and renewals.",
+        "Prepare purchasing justifications, supporting paperwork and vendor security questionnaires.",
+        "Work with athletics leadership, Finance, Purchasing and Information Security on administrative requirements, and follow up with vendors.",
+        "Track outstanding documentation and administrative deadlines for the department.",
+      ],
+      resume: [
+        "Process and track athletics purchases through CUNYBuy: requisitions, vendor documents, invoices and software renewals.",
+        "Prepare purchasing justifications and vendor security questionnaires; work with Finance, Purchasing and Information Security.",
+      ],
+    },
+    {
+      name: "Technology operations",
+      points: [
+        "Support the purchase and rollout of athletics software, including Hudl and Synergy Sports.",
+        "Set up the department's vMix production workflow, including onboarding with the vendor's support team.",
+        "Work with campus IT and information security, and with outside technical providers, on systems and streaming issues.",
+      ],
+      resume: [
+        "Support the purchase and rollout of athletics software, including Hudl and Synergy Sports.",
+        "Set up the department's vMix production workflow; work with campus IT and outside providers on systems issues.",
+      ],
+    },
+    {
+      name: "Event and facility operations",
+      points: [
+        "Support athletic events through scoreboard operations, live statistics, event preparation, production coordination and game-day logistics.",
+        "Support recreation and facility operations, including rental supervision, scheduling, facility access, check-in and timesheet coordination.",
+      ],
+      resume: [
+        "Support athletic events through scoreboard operations, live statistics and game-day logistics.",
+        "Supervise facility rentals and support scheduling, facility access, check-in and timesheets.",
+      ],
+    },
+    {
+      name: "Sports information and web operations",
+      points: [
+        "Maintain rosters, schedules, results, athlete biographies and department content on SIDEARM Sports.",
+        "Build HTML, CSS and JavaScript pages and tools for the athletics and recreation site, including Recreation Center hours and intramurals.",
+        "Manage digital sponsorship placements on the athletics website, coordinating updates with outside vendors.",
+      ],
+      evidence: { label: "Page redesigns, before and after", href: "/work/athletics-website" },
+      resume: [
+        "Maintain rosters, schedules, results and athlete biographies on SIDEARM Sports.",
+        "Build HTML, CSS and JavaScript pages and tools for the athletics and recreation site; manage sponsor placements.",
+      ],
+    },
+    {
+      name: "Broadcast and technical production",
+      points: [
+        "Produce more than 60 live events a year for NCAA Division III teams, usually as the only operator: cameras, switching, audio, graphics and the stream.",
+        "Build productions in vMix and OBS Studio, with Hudl Focus cameras and a scoreboard camera brought in over SDI.",
+        "Stream games through FloSports and FloCollege since 2026, and troubleshoot hardware, software, network and stream problems during live events.",
+        "Produce highlights, promotional video, athlete features and BarkCast programming.",
+      ],
+      resume: [
+        "Produce 60+ live NCAA Division III broadcasts a year, usually as sole operator, in vMix and OBS Studio.",
+        "Stream through FloSports since 2026; troubleshoot cameras, audio, network and stream issues live.",
+      ],
+      evidence: { label: "Behind the Broadcast: 2020 to 2026", href: "/work/athletics-broadcasts#behind-the-broadcast" },
+    },
+  ],
+};
+
+// Facts that appear on the site and resume but that Shazib should still confirm before publishing.
+export const factChecks = [
+  "Degree: Bachelor of Business Administration, Economics concentration, conferred May 2024.",
+  "More than 60 live events a year (your notes say 60+; an older resume said 50 to 60).",
 ];
 
-export const experience = [
+export type Job = { when?: string; whenPending?: string; title: string; org: string; place: string; points: string[]; todo?: string };
+export const experience: Job[] = [
   {
-    when: "June 2022 to now",
-    title: "Sports Information Assistant",
-    org: "Brooklyn College Athletics",
-    points: ["Live sports broadcasts: audio, technical producing, production switcher, FloSports communication and troubleshooting.", "The athletics website and web tools, including sponsor ads.", "Purchasing and vendor coordination for athletics.", "Appointed to this title in 2026, after earlier roles in recreation, game crew and rentals."],
+    when: "June 2026",
+    title: "Election Field Technician (seasonal)",
+    org: "KNOWiNK, supporting the NYC Board of Elections",
+    place: "Queens, NY",
+    points: [
+      "Supported ballot-on-demand printers and PollPad e-pollbooks at about 14 poll sites on the Rockaway Peninsula during early voting and the primary.",
+      "Turned the training material into checklists and reference guides, and planned one driving route covering every site.",
+    ],
   },
-  { when: "2025", title: "Software engineering intern", org: "PartnerLinQ", points: [] },
-  { when: "2024", title: "Office Technology Assistant", org: "People's Daycare & Elementary School", points: [] },
-  { when: "2023 to now", title: "Accounting operations support", org: "Accounting Standards Inc.", points: [] },
+  {
+    when: "March to August 2025",
+    title: "Software Engineering Intern",
+    org: "PartnerLinQ",
+    place: "Cranbury, NJ",
+    points: [
+      "Contributed to an AI knowledge assistant built on Azure OpenAI and the company's internal documentation.",
+      "Supported Jira, Confluence and internal knowledge-management systems, working with developers, product managers and business staff.",
+      "Worked with React, JavaScript, Azure services, Excel and SQL.",
+    ],
+    todo: "Your notes also use \"Operations & Software Engineering Intern\". Use the title on your offer letter.",
+  },
+  {
+    when: "August to October 2024",
+    title: "Office Technology Assistant",
+    org: "People's Daycare & Elementary School",
+    place: "Brooklyn, NY",
+    points: [],
+    todo: "No duties are on record. Add one or two lines, or leave it as a title only.",
+  },
+  {
+    when: "September 2023 to now",
+    title: "Accounting Apprentice",
+    org: "Accounting Standards Inc.",
+    place: "Brooklyn, NY",
+    points: [
+      "Support bookkeeping, financial documentation and office administration using QuickBooks and Excel.",
+      "Organize client records and accounting documentation, reconcile transactions and track filing deadlines.",
+    ],
+  },
 ];
 
-export const education = [
-  ["BBA in Economics", "Brooklyn College, May 2024"],
-  ["AWS Certified Cloud Practitioner", "Amazon Web Services, 2025"],
-  ["AWS re/Start Graduate Certificate", "Per Scholas, 2025"],
-  ["Operating Systems and Networking Foundations", "Cisco Networking Academy, 2025"],
-  ["Software Engineering Certificate", "General Assembly, 2024"],
+export const education: { name: string; detail: string; todo?: string }[] = [
+  { name: "Bachelor of Business Administration, Economics concentration", detail: "Brooklyn College, City University of New York, May 2024" },
+  { name: "AWS Certified Cloud Practitioner", detail: "Amazon Web Services, November 2025", todo: "Add your Credly verification link so employers can check it." },
+  { name: "AWS re/Start Graduate Certificate", detail: "Per Scholas, 2025" },
+  { name: "Software Engineering Certificate", detail: "General Assembly, 2024" },
+  { name: "Operating Systems foundations course", detail: "Cisco Networking Academy, 2025", todo: "Your sources name it two ways: Operating Systems and Networking Foundations, or Operating Systems and Computer Hardware Foundations. Confirm the exact name." },
+  { name: "AI Software Engineering Fellowship", detail: "Headstarter" },
 ];
 
+// Kept short for the homepage; the experience page and resume use the same rows.
 export const skills = [
-  ["Broadcast and media", "vMix, OBS Studio, Hudl Focus, FloSports, Videon, NDI, SDI, audio, switching"],
-  ["Web and software", "JavaScript, React, Next.js, HTML, CSS, Python, Java"],
-  ["Cloud and deployment", "AWS, Cloudflare Pages, Vercel, Railway, Git and GitHub"],
-  ["Business and operations", "Sidearm CMS, purchasing and vendor coordination, Excel, Google Workspace"],
+  ["Live production", "vMix, OBS Studio, Hudl Focus, FloSports, SIDEARM Live Stats, NDI, SDI, audio, switching"],
+  ["Web and software", "JavaScript, React, Next.js, HTML, CSS, Python, Java, SQL, SIDEARM Sports CMS"],
+  ["Cloud and systems", "AWS (Certified Cloud Practitioner), Azure, Cloudflare, Vercel, Railway, Git and GitHub"],
+  ["Operations and administration", "CUNYBuy procurement, vendor coordination, software renewals, scheduling, project coordination, Excel, Google Workspace, QuickBooks, Jira, Confluence"],
 ];
+export const webServices = [
+  { name: "Business websites", text: "A site that shows what you offer, where you are and how to book or call, built for phones first." },
+  { name: "Redesigns and rebuilds", text: "An outdated or broken site rebuilt, or moved to hosting and accounts you control." },
+  { name: "Web tools and software", text: "Booking links, calculators, small dashboards and connections to tools like Booksy or Strava." },
+];
+
+// How a website project runs. These are promises to clients, so they stay out of normal builds until confirmed.
+export const webProcess = {
+  pending: undefined as string | undefined,
+  steps: [
+    { name: "Short call", text: "You tell me what the site needs to do and who it is for." },
+    { name: "Written quote", text: "Scope, timeline and price in writing before any work starts." },
+    { name: "Build and review", text: "You review a private link and ask for changes." },
+    { name: "Launch", text: "The site goes live, and you get the logins and a short guide." },
+    { name: "Ongoing support", text: "After launch I can keep the site updated, fixed and running." },
+  ],
+};
+
+export const liveServices = [
+  { name: "Switching", text: "Choosing the shot that goes to air, from every camera in the show." },
+  { name: "Audio", text: "Building the mix and keeping it clean for the whole event." },
+  { name: "Graphics", text: "Scoreboard, game information, names and titles on screen." },
+  { name: "Streaming", text: "Getting the program to YouTube, a streaming partner or the platform you use." },
+  { name: "Troubleshooting", text: "Finding and fixing problems while the event is live." },
+];
+
+// The freelance production offer. Not published until outside work and equipment are confirmed.
+// While pending, normal builds show the live production page as experience with a general contact
+// link, without event types, equipment, booking steps or the event booking form.
+export const liveOffer = {
+  pending: "Confirm in writing that your Brooklyn College employment allows outside paid production work, and list the equipment you own or can rent. Until then the freelance offer stays out of the published site." as string | undefined,
+  intro: "I bring the same work to your game or event.",
+  events: ["School and college games", "Tournaments and league days", "Graduations and ceremonies", "Community and faith events", "Talks, panels and conferences"],
+  equipment: "Equipment is planned for each event. I can work with your venue's cameras and sound, or arrange rentals. Anything I bring is listed in your quote.",
+  steps: [
+    { name: "Tell me about the event", text: "Date, venue, what happens and where it should stream." },
+    { name: "Plan and quote", text: "Cameras, sound, graphics and internet are checked, then quoted in writing." },
+    { name: "Show day", text: "Setup, a test stream and the live production." },
+    { name: "After", text: "The recording stays on your channel or is sent to you." },
+  ],
+};
+
+// Client and supervisor quotes. Empty until real quotes arrive, with written permission to publish.
+// The section stays hidden while this list is empty. Example shape (do not publish invented text):
+// { quote: "…", name: "David", role: "Owner", org: "David & Sons Barbershop", page: "websites", permission: "2027-01-05 by text" }
+export type Testimonial = { quote: string; name: string; role: string; org: string; page: "websites" | "live-production" | "experience"; permission: string };
+export const testimonials: Testimonial[] = [];
+
+// Broadcast footage and stills for the live production page. Add files to /public/live and list them here.
+// Only footage you are allowed to show. Hidden while empty.
+export type Footage = { src: string; poster: string; caption: string; permission: string };
+export const footage: Footage[] = [];
+
+// The parts of a broadcast, for the signal-path strip. From Shazib's own description of the setup.
+export const signal = [
+  { step: "Cameras", text: "A Hudl Focus camera follows play; a second camera on the scoreboard comes in over SDI." },
+  { step: "Switching", text: "Choosing what goes to air, shot by shot, in vMix or OBS Studio." },
+  { step: "Audio", text: "Building and watching the sound mix." },
+  { step: "Graphics", text: "Score and game information on screen." },
+  { step: "Stream", text: "The program goes out to the stream; FloSports carries some games." },
+];
+
+export const LIVE_TOPIC = "Live production or event coverage";
+// While the live production offer is unconfirmed, normal builds do not invite event bookings.
+export const topics = ["Full-time role or job opportunity", "Website or software project", ...(shown(liveOffer) ? [LIVE_TOPIC] : []), "Something else"];
+
+// The third door's label promises a service, so it shortens while the offer is unconfirmed.
+export const doorLabel = (d: (typeof doors)[number]) => (d.href === "/live-production" && !shown(liveOffer) ? "Live Production" : d.label);
+
+// ---------------------------------------------------------------------------------------
+// Behind the Broadcast. Public Brooklyn College Bulldogs YouTube streams, shown with YouTube's
+// own embed (click to play). Every timestamp and observation below was checked by viewing
+// sampled frames on December 26, 2026. Audio was not assessed. Nothing is downloaded or re-hosted.
+export type Broadcast = { id: string; title: string; date: string; era: "before" | "after"; note: string; max: string };
+export const broadcasts: Record<string, Broadcast> = {
+  hunter2020: { id: "_g9-wB0m2fE", title: "Men's basketball vs. Hunter", date: "January 31, 2020", era: "before", note: "Before Shazib joined. Pre-pandemic production.", max: "720p" },
+  ccny2022: { id: "UPXgKalgBI0", title: "Men's basketball vs. CCNY", date: "January 19, 2022", era: "before", note: "Before Shazib joined (June 2022).", max: "720p" },
+  ccny2026: { id: "kF6XfCAutco", title: "CUNYAC semifinal: Brooklyn vs. CCNY", date: "February 25, 2026", era: "after", note: "Brooklyn College Athletics broadcast, after Shazib joined.", max: "1080p" },
+  jj2026: { id: "hEYMVsnL5kA", title: "CUNYAC women's semifinal: Brooklyn vs. John Jay", date: "February 25, 2026", era: "after", note: "Brooklyn College Athletics broadcast, after Shazib joined.", max: "1080p" },
+};
+
+export type Moment = { label: string; before?: { t: number; text: string }; after?: { t: number; text: string } };
+export type Comparison = { key: string; tab: string; before: string; after: string; moments: Moment[] };
+export const comparisons: Comparison[] = [
+  {
+    key: "ccny",
+    tab: "Same matchup: CCNY, 2022 and 2026",
+    before: "ccny2022",
+    after: "ccny2026",
+    moments: [
+      { label: "Score on screen", before: { t: 900, text: "A camera pointed at the arena scoreboard, shown as an inset in the corner." }, after: { t: 900, text: "A digital score bar with team logos, score, period and game clock." } },
+      { label: "Opening", before: { t: 5, text: "Wide shot of warm-ups, no title graphic." }, after: { t: 5, text: "Matchup graphic with both team logos over warm-ups." } },
+      { label: "Camera positions", before: { t: 1400, text: "One elevated camera follows play throughout this stretch." }, after: { t: 390, text: "A second, court-level camera covers the team huddles." } },
+      { label: "Framing", after: { t: 1400, text: "Tighter framing on free throws, back to the wide view for play." }, before: { t: 1400, text: "Wide framing for play throughout this stretch." } },
+      { label: "Breaks", before: { t: 2700, text: "The stream holds on a wide shot of the court, no graphics." }, after: { t: 2700, text: "Matchup card and a sponsor banner during the break." } },
+    ],
+  },
+  {
+    key: "hunter",
+    tab: "2020 and 2026: not a straight line",
+    before: "hunter2020",
+    after: "ccny2026",
+    moments: [
+      { label: "On-camera talent", before: { t: 30, text: "Two commentators on camera with headsets, over a digital score bug." } },
+      { label: "Name graphics", before: { t: 3000, text: "A lower-third name graphic." } },
+      { label: "Score on screen", before: { t: 900, text: "Digital score bug with score and period." }, after: { t: 900, text: "Digital score bar with logos, period and game clock." } },
+      { label: "Breaks", after: { t: 2700, text: "Matchup card and a sponsor banner." } },
+    ],
+  },
+  {
+    key: "jj",
+    tab: "Another 2026 game: women's semifinal",
+    before: "ccny2022",
+    after: "jj2026",
+    moments: [
+      { label: "Opening", after: { t: 10, text: "Matchup graphic, shot from a second camera position across the gym." }, before: { t: 5, text: "No title graphic; one camera." } },
+      { label: "Score on screen", after: { t: 1500, text: "Score bar with quarter and clock." }, before: { t: 900, text: "Scoreboard camera inset." } },
+      { label: "Breaks", after: { t: 3600, text: "Matchup card and sponsor banner." } },
+      { label: "Final", after: { t: 7000, text: "Score bar shows the final: Brooklyn 95, John Jay 80." } },
+    ],
+  },
+];
+
+// What the footage shows across the three periods. Observations only; no cause is claimed.
+export const eras = [
+  { when: "January 2020", what: "Digital score bug, two commentators on camera, a lower-third name graphic. Up to 720p." },
+  { when: "December 2021 to January 2022", what: "One elevated camera. The arena scoreboard shown through a second camera as a corner inset. No title or break graphics. Up to 720p." },
+  { when: "June 2022", what: "Shazib joins Brooklyn College Athletics." },
+  { when: "February 2026", what: "Digital score bar with logos, period and clock; matchup and sponsor graphics; a second camera position. Up to 1080p. These games streamed on YouTube, before FloSports coverage began later in 2026." },
+];
+
+// Shazib's part. Confirmed facts only; anything about specific broadcasts waits for confirmation.
+export const broadcastRole = {
+  confirmed: [
+    "Joined Brooklyn College Athletics in June 2022, after the 2020 and 2021 to 2022 broadcasts shown here.",
+    "Produces more than 60 live events a year, usually as the only operator.",
+    "Set up the department's vMix production workflow, including onboarding with the vendor's support team.",
+    "Runs the scoreboard camera feed over SDI and keeps it in sync with the main Hudl camera.",
+    "Supported the purchase and rollout of athletics software, including Hudl.",
+  ],
+  pending: undefined as string | undefined,
+  specific: "I produced both February 25, 2026 semifinal broadcasts shown here as the only operator, switching them live and setting up their graphics package.",
+  team: "Changes since 2022 were made by the department as a team. The list above is my confirmed part.",
+};

@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const csp = [
   "default-src 'self'",
-  "img-src 'self' data:",
+  "img-src 'self' data: https://i.ytimg.com",
+  "frame-src https://www.youtube-nocookie.com",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self' 'unsafe-inline'",
   "object-src 'none'",
@@ -17,10 +18,10 @@ const nextConfig = {
     // Old addresses keep working.
     return [
       ["/home.html", "/"],
-      ["/services", "/#services"],
+      ["/services", "/websites"],
       ["/contact", "/#contact"],
       ["/portfolio/:path*", "/#work"],
-      ["/experience/:path*", "/#experience"],
+      ["/experience/:path+", "/experience"],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   async headers() {

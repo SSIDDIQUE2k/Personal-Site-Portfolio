@@ -1,53 +1,63 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ContactForm } from "@/components/ContactForm";
-import { education, experience, projects, services, site, skills } from "@/lib/content";
+import { Confirm } from "@/components/Confirm";
+import { Contact } from "@/components/Contact";
+import { ProjectCard } from "@/components/ProjectCard";
+import { SignalPath } from "@/components/SignalPath";
+import { bc, career, doorLabel, doors, liveOffer, projects, shown, site, skills } from "@/lib/content";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const names = ["Brooklyn College Athletics", "David & Sons Barbershop", "N&C Reset Remodeling", "Cyblime Cycling Club"];
-const intro = "I work live broadcasts for Brooklyn College Athletics and build websites for businesses. My economics degree and athletics operations work mean I look at what the job needs, not only at the code.";
-
 export default function Home() {
+  const live = projects.find((p) => p.group === "production")!;
+  const built = projects.filter((p) => p.group !== "production");
   return (
     <>
       <section className="hero" aria-labelledby="headline">
-        <div className="w lead">
-          <h1 id="headline">{"I put games on air and businesses online.".split(" ").map((w, i) => <span className="rise" style={{ animationDelay: `${i * 0.06}s` }} key={i}>{w} </span>)}</h1>
-          <p>I&apos;m {site.name}, a technical producer and web developer in Brooklyn. I run the live side of college sports broadcasts and build websites that businesses can put to work.</p>
-          <p className="actions"><a className="btn light" href="#work">Explore my work</a><a className="btn line" href="#contact">Work with me</a></p>
-          <p className="more"><Link href="/resume">View resume</Link><a href={`mailto:${site.email}`}>Contact me</a></p>
+        <div className="w stage">
+          <div className="lead">
+            <p className="third"><strong>{site.name}</strong><span>{site.brand}, Brooklyn, New York</span></p>
+            <h1 id="headline">I put games on air and businesses online.</h1>
+            <p className="intro">Technical producer and software developer in Brooklyn.<span className="more"> At Brooklyn College Athletics I run live broadcasts and handle the department&apos;s purchasing, vendors and technology.</span></p>
+            <ul className="doors">
+              {doors.map((d) => (
+                <li key={d.href}><Link href={d.href}><b>{doorLabel(d)}</b><span>{d.text}</span></Link></li>
+              ))}
+            </ul>
+          </div>
+          <div className="shot">
+            <div className="frame">
+              <span className="tally" aria-hidden="true">On air</span>
+              <Image src="/me-v2.webp" alt={`Portrait of ${site.name}`} width={488} height={803} priority fetchPriority="high" sizes="(max-width:860px) 60vw, 34vw" />
+            </div>
+          </div>
         </div>
-        <div className="me"><Image src="/me-v2.webp" alt={site.name} width={488} height={803} priority sizes="(max-width:760px) 74vw, 40vw" /></div>
       </section>
 
-      <div className="names"><ul aria-label="Organizations and sites I have worked on">{[0, 1].flatMap((k) => names.map((n) => <li key={k + n} aria-hidden={k === 1 || undefined}>{n}</li>))}</ul></div>
-
-      <section className="dark" id="about" aria-label="About">
+      <section className="pad dark" id="production" aria-labelledby="prod-h">
         <div className="w">
-          <p className="say">{intro.split(" ").map((w, i) => <span key={i}>{w} </span>)}</p>
-          <dl className="facts">
-            <div><dt>60+</dt><dd>live events I produce a year</dd></div>
-            <div><dt>2022</dt><dd>with Brooklyn College Athletics since</dd></div>
-            <div><dt>AWS</dt><dd>Certified Cloud Practitioner, 2025</dd></div>
-          </dl>
+          <h2 id="prod-h">Live production</h2>
+          <article className="feature">
+            <div className="still"><Image src={live.cover.src} alt={live.cover.alt} width={live.cover.w} height={live.cover.h} sizes="(max-width:860px) 92vw, 40vw" /></div>
+            <div>
+              <p className="big-number"><b>60+</b> live events a year</p>
+              <h3>{live.title}</h3>
+              <p>A live game happens once. I run the broadcast, usually alone: cameras in, switching, audio, graphics and the stream out, and I fix problems while it is on air.</p>
+              <p className="actions"><Link className="btn light" href="/live-production">{shown(liveOffer) ? "Live Production Services" : "Live production"}</Link><Link className="btn line" href={`/work/${live.slug}#behind-the-broadcast`}>Behind the Broadcast: 2020 to 2026</Link></p>
+            </div>
+          </article>
+          <Confirm todo={live.todo} />
+          <SignalPath />
         </div>
       </section>
 
       <section className="pad" id="work" aria-labelledby="work-h">
         <div className="w">
-          <h2 id="work-h">Selected work</h2>
-          <div className="cards">
-            {projects.map((p) => (
-              <article key={p.slug} className={p.slug === "osrs-coach" ? "tall" : undefined}>
-                <Link className="pic" href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true"><Image src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} sizes="(max-width:760px) 92vw, 45vw" /></Link>
-                <p className="kind">{p.kind}</p>
-                <h3><Link href={`/work/${p.slug}`}>{p.title}</Link></h3>
-                <p>{p.summary}</p>
-              </article>
-            ))}
-          </div>
+          <h2 id="work-h">Websites and software</h2>
+          <p className="sub">The pages I run on the Brooklyn College Athletics site, websites for Brooklyn businesses and a club, and a Java plugin with privacy controls and tests.</p>
+          <div className="cards">{built.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+          <p className="actions"><Link className="btn" href="/websites">Website & Software Services</Link></p>
         </div>
       </section>
 
@@ -55,43 +65,26 @@ export default function Home() {
         <div className="w split">
           <div>
             <h2 id="exp-h">Experience</h2>
+            <p className="sub"><b>{bc.roles[0].title}</b>, {bc.short}, with the department since June 2022.</p>
+            <p className="sub">{career.positioning} {bc.summary}</p>
+            <p className="actions"><Link className="btn" href="/experience">View Professional Experience</Link></p>
           </div>
           <div>
-            <ul className="rows">
-              {experience.map((x) => (
-                <li key={x.org}><b>{x.when}</b><div><h3>{x.title}</h3><p>{x.org}</p>{x.points.length > 0 && <ul className="dots">{x.points.map((q) => <li key={q}>{q}</li>)}</ul>}</div></li>
-              ))}
-            </ul>
-            <p><Link className="btn" href="/resume">View resume</Link></p>
+            <h3 className="small-h">Skills</h3>
+            <ul className="rows skills">{skills.map(([k, v]) => <li key={k}><b>{k}</b><p>{v}</p></li>)}</ul>
           </div>
-        </div>
-      </section>
-
-      <section className="pad" id="skills" aria-labelledby="skills-h">
-        <div className="w split">
-          <h2 id="skills-h">Technical skills</h2>
-          <ul className="rows">{skills.map(([k, v]) => <li key={k}><h3>{k}</h3><p>{v}</p></li>)}{education.slice(0, 2).map(([k, v]) => <li key={k}><h3>{k}</h3><p>{v}</p></li>)}</ul>
-        </div>
-      </section>
-
-      <section className="pad dark" id="services" aria-labelledby="serv-h">
-        <div className="w">
-          <h2 id="serv-h">Freelance services</h2>
-          <p className="sub">I work on my own, so you talk to the person doing the work.</p>
-          <ul className="serv">{services.map(([k, v]) => <li key={k}><h3>{k}</h3><p>{v}</p></li>)}</ul>
-          <p><a className="btn light" href="#contact">Start a project enquiry</a></p>
         </div>
       </section>
 
       <section className="pad" id="contact" aria-labelledby="contact-h">
         <div className="w split">
           <div>
-            <h2 id="contact-h">Work with me</h2>
-            <p className="sub">Hiring for broadcast or technical operations, or need a website? Tell me what you need.</p>
+            <h2 id="contact-h">Contact</h2>
+            <p className="sub">A role, a website or an event to stream. Tell me what you need and I will reply by email.</p>
             <p className="big"><a href={`mailto:${site.email}`}>{site.email}</a></p>
             <p className="big"><a href={site.phoneHref}>{site.phone}</a></p>
           </div>
-          <ContactForm />
+          <Contact />
         </div>
       </section>
     </>

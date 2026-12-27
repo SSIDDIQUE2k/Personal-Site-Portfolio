@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "readiness": "node scripts/readiness.mjs",
+    "resume-pdf": "node scripts/resume-pdf.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

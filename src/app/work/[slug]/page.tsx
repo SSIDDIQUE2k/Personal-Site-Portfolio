@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CoachDemo } from "@/components/CoachDemo";
+import { Confirm } from "@/components/Confirm";
+import { BehindTheBroadcast } from "@/components/BehindTheBroadcast";
 import { projects } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${p.title} case study`, description: p.summary, alternates: { canonical: `/work/${slug}` }, openGraph: { title: p.title, description: p.summary, url: `/work/${slug}`, images: ["/og.png"] } };
 }
 
-const List = ({ items }: { items: string[] }) => <ul className="dots">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
+const List = ({ items }: { items: readonly string[] }) => <ul className="dots">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 
 export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
@@ -30,9 +33,12 @@ export default async function CaseStudy({ params }: Props) {
           <p>{p.kind}</p>
           <h1>{p.title}</h1>
           <p className="sub">{p.overview}</p>
-          <p className="actions">{p.links.map((l) => <a key={l.href} className="btn light" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</p>
+          {p.links.length > 0 && <p className="actions">{p.links.map((l) => <a key={l.href} className="btn light" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</p>}
         </div>
       </header>
+      {p.group === "production" && <BehindTheBroadcast />}
+      {p.video && <figure className="reel w pad-s"><video controls preload="none" playsInline poster={p.video.poster} src={p.video.src} /><figcaption>{p.video.caption}</figcaption></figure>}
+      {p.slug === "osrs-coach" && <div className="w pad-s"><CoachDemo /></div>}
       <div className="w split pad">
         <div className="text">
           {p.challenge && <><h2>The challenge</h2><p>{p.challenge}</p></>}
@@ -42,13 +48,31 @@ export default async function CaseStudy({ params }: Props) {
           <h2>Outcome</h2><List items={p.outcomes} />
           <h2>Technologies</h2><p>{p.tech.join(", ")}</p>
           {p.note && <p className="note">{p.note}</p>}
+          <Confirm todo={p.todo} />
         </div>
         <div className="shots">
           <Image src={p.cover.src} alt={p.cover.alt} width={p.cover.w} height={p.cover.h} priority sizes="(max-width:760px) 92vw, 45vw" className={p.cover.w < 400 ? "narrow" : undefined} />
           {p.phone && <Image src={p.phone.src} alt={p.phone.alt} width={p.phone.w} height={p.phone.h} sizes="260px" className="narrow" />}
+          {p.gallery?.map((g) => <Image key={g.src} src={g.src} alt={g.alt} width={g.w} height={g.h} sizes="(max-width:760px) 92vw, 45vw" />)}
         </div>
       </div>
-      <nav className="w next" aria-label="More work"><Link href="/#work">All work</Link><Link href={`/work/${next.slug}`}>Next: {next.title}</Link></nav>
+      {p.redesigns && (
+        <section className="w pad redesigns" aria-labelledby="ba">
+          <h2 id="ba">Before and after</h2>
+          {p.redesigns.map((r) => (
+            <div key={r.page} className="pair">
+              <h3>{r.page} <span className={r.live ? "tag on" : "tag"}>{r.live ? "Published" : "Ready, not yet published"}</span></h3>
+              <div className="ba">
+                {[["before", r.before, r.beforeLabel], ["after", r.after, r.afterLabel]].map(([k, s, l]) => {
+                  const sh = s as typeof r.before;
+                  return <figure key={k as string}><Image src={sh.src} alt={sh.alt} width={sh.w} height={sh.h} sizes="(max-width:760px) 92vw, 45vw" /><figcaption>{l as string}</figcaption></figure>;
+                })}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+      <nav className="w next" aria-label="More work"><Link href={p.group === "production" ? "/live-production" : "/websites"}>{p.group === "production" ? "Live production" : "Website & Software Services"}</Link><Link href={`/work/${next.slug}`}>Next: {next.title}</Link></nav>
     </article>
   );
 }

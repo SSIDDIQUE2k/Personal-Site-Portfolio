@@ -23,7 +23,7 @@ export default function Resume() {
       <h2>Experience</h2>
       <section className="cv-job">
         <div className="cv-line"><b>{bc.short}</b><span>{bc.place}</span></div>
-        {bc.roles.map((r) => <div className="cv-line" key={r.title}><i>{r.title}</i><span>{r.when}</span></div>)}
+        {bc.resumeRoles.map((r) => <div className="cv-line" key={r.title}><i>{r.title}</i><span>{r.when}</span></div>)}
         {bc.groups.map((g) => (
           <div className="cv-area" key={g.name}>
             <h3>{g.name}</h3>

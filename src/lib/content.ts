@@ -253,8 +253,14 @@ export const bc = {
   place: "Brooklyn, NY",
   when: "June 2022 to now",
   roles: [
-    { title: "Sports Information Assistant", note: "College Assistant title", when: "2026 to now", todo: "Add the month in 2026 you were appointed." },
-    { title: "Recreation Aide, Game Crew and Athletics Rental Supervisor", when: "since June 2022" },
+    { title: "Sports Information Assistant and Athletics Rental Supervisor", note: "College Assistant title", when: "2026 to now", todo: "Add the month in 2026 you were appointed." },
+    { title: "Technical Producer, now solo technical operator for broadcasts", when: "Current" },
+    { title: "Recreation Aide, then Game Crew, then Production Staff", when: "From June 2022", todo: "Add the year you moved into each role if you want the dates shown." },
+  ],
+  // The one-page PDF has room for two role lines.
+  resumeRoles: [
+    { title: "Sports Information Assistant and Athletics Rental Supervisor", when: "2026 to now" },
+    { title: "Technical Producer and solo broadcast operator; earlier Production Staff, Game Crew, Recreation Aide", when: "June 2022 to now" },
   ],
   summary: "The business and the technical side of an athletics department: purchasing through CUNYBuy, technology operations, events and facilities, sports information and the website, and live broadcasts.",
   // Shazib's five areas, in his order. `resume` lines are shorter versions of the same facts for the one-page PDF.

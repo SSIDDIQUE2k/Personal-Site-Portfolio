@@ -54,6 +54,8 @@ export type Project = {
   thumb?: Shot;
   /** Shorter line for the one-page resume. */
   resumeLine?: string;
+  /** Leave off the one-page resume (covered by another project's line). */
+  hideOnResume?: boolean;
   /** Before-and-after pairs; `live` says whether the redesign is published. */
   redesigns?: { page: string; live: boolean; before: Shot; after: Shot; beforeLabel: string; afterLabel: string }[];
   /** Work done as an employee; listed under that job on the resume rather than as a project. */
@@ -359,25 +361,114 @@ export const projects: Project[] = [
   {
     slug: "cyblime-cycling-club",
     title: "Cyblime Cycling Club",
-    kind: "Website with interactive features",
+    kind: "Club website with a racing game",
     group: "web",
-    summary: "A Brooklyn cycling club site with a lap widget, a Strava club link and a ride card tool.",
-    cover: shot("cyblime", "Cyblime Cycling Club home page", 1000, 1382),
+    resumeLine: "Brooklyn cycling club site with Strava ride listings, club stories and a racing game.",
+    summary: "A Brooklyn cycling club site with rides that list themselves from Strava, club stories, and a racing game built into the homepage.",
+    cover: shot("cyblime", "Cyblime Cycling Club home page with the Cyblime Sprint game in the hero", 1000, 1382),
     phone: shot("cyblime-phone", "Cyblime Cycling Club on a phone", 390, 1790),
-    overview: "A website for a Brooklyn cycling club that welcomes riders of every level.",
-    challenge: "The site needed to welcome riders of every level and connect them to the club's Strava group.",
-    role: ["Client work for the club: chose a fresh rebuild to replace the old Django site, with live Strava stats and an animated landing page", "Set up the Strava connection, and host and maintain the site on Railway"],
-    aiNote: "The code was generated using AI tools under my direction.",
-    tech: ["HTML", "CSS", "JavaScript", "Node.js", "Strava API", "Railway"],
-    process: [
-      "Club stats come from Strava through the server and are cached for a few minutes, so most visits do not wait on Strava.",
-      "Strava sign-in uses a one-time random code checked in constant time, which blocks forged sign-in links.",
-      "The ride card is built once and handed to the rider's own browser; no tokens or stats are stored on the server.",
+    overview: "The website for CyBlime Cycling Club, a Brooklyn club for riders of every level. I rebuilt it from scratch and look after it as client work.",
+    challenge: "The old site was a Django app. The club wanted something fun and interactive, upcoming rides that update without anyone typing them in, and an easy way to post club news without touching code.",
+    role: [
+      "Client work for the club: chose a fresh rebuild to replace the old Django site",
+      "Ran a full QA audit of the new site (25 issues) and fixed them",
+      "Host and maintain the site on Railway",
     ],
-    solution: "A lap widget you can drag or drive from the keyboard, a link to the club's Strava page and a ride card built from a rider's own Strava data in their browser.",
-    outcomes: ["Live, with Strava sign-in for the ride card, the lap widget and the club's Strava link (checked December 26, 2026)."],
-    todo: "Confirm the challenge line matches what the club asked for.",
-    links: [{ label: "Open the live site", href: "https://web-production-abb25.up.railway.app" }],
+    features: [
+      "Upcoming group rides listed automatically from the club's Strava calendar, with a \"coming soon\" card when none are posted",
+      "Club stories with a password-protected posting page: photos, YouTube videos, article links and a rider of the week",
+      "The club's Instagram feed and Strava club activity",
+      "Cyblime Sprint, a click-to-pedal racing game in the homepage hero (its own case study)",
+    ],
+    aiNote: "The code was generated using AI tools under my direction.",
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "Railway", "Strava calendar feed and widgets"],
+    process: [
+      "Plain Node.js with no add-on packages; pages are put together on the server so they arrive complete.",
+      "Stories and photos are saved on a Railway volume, written in one step so a crash can't leave a half-saved file.",
+      "Link previews for articles block requests to private network addresses.",
+      "Automated tests cover posting, the ride feed, address redirects and the game.",
+    ],
+    fixes: [
+      {
+        problem: "Ride times change every week, and the club wanted them updated without anyone doing it by hand.",
+        fix: "The server reads the club's Strava calendar feed and refreshes it in the background.",
+        result: "New Strava group rides show up on the site on their own.",
+      },
+      {
+        problem: "Content jumped around while the homepage loaded.",
+        fix: "Built stories and the next ride on the server, sized the backup font to match the real one, and reserved space for the Instagram feed.",
+        result: "Layout shift measured 0, and Lighthouse scored 100 in all four categories on mobile and desktop.",
+      },
+    ],
+    solution: "A fast club site that keeps itself current: rides come from Strava, the club posts its own stories, and visitors can race a lap of Prospect Park right on the homepage.",
+    outcomes: [
+      "Live, with automatic ride listings, club stories and the Cyblime Sprint game (checked December 27, 2026).",
+      "Lighthouse 100 for performance, accessibility, best practices and SEO on the homepage, mobile and desktop (December 2026).",
+    ],
+    todo: "Swap the link to the club's own domain once it moves over. Confirm the challenge line matches what the club asked for.",
+    links: [
+      { label: "Open the live site", href: "https://web-production-abb25.up.railway.app" },
+      { label: "Play Cyblime Sprint", href: "https://web-production-abb25.up.railway.app/sprint" },
+    ],
+  },
+  {
+    slug: "cyblime-sprint",
+    thumb: shot("sprint-card", "Cyblime Sprint final sprint on the Coney Island boardwalk", 1000, 750),
+    title: "Cyblime Sprint",
+    kind: "Browser racing game",
+    group: "software",
+    hideOnResume: true,
+    summary: "A click-to-pedal bicycle race on the Cyblime Cycling Club site: tap as fast as you can to beat three computer riders around Brooklyn.",
+    cover: shot("sprint-coney", "Cyblime Sprint: the final sprint on the Coney Island route", 1000, 564),
+    video: { src: "/work/demo-sprint.mp4", poster: "/work/demo-sprint.jpg", caption: "Demo, 25 seconds, no sound: a full Prospect Park race on the live site, from the start screen through the countdown and final sprint to the result. A test script sends the clicks, about seven a second.", demo: true },
+    overview: "A racing game built into the club's website. Every click, tap or space-bar press is one pedal stroke: the faster you press, the faster your rider pedals past Brooklyn scenery to the finish line.",
+    challenge: "The club wanted something playful that people would remember and send to friends. It had to make sense in seconds, play well on a phone, keep public leaderboards fair, and not slow down the club's homepage.",
+    role: [
+      "Wrote the game plan and directed the build as part of the club's site",
+      "Tested balancing, screen sizes, browsers and accessibility, and deployed it on the club's Railway service",
+    ],
+    features: [
+      "Quick race against three computer riders with different styles (a fast starter, a steady rider, a late sprinter), at four difficulty levels",
+      "Time trial against a ghost of your best lap",
+      "A weekly challenge that resets Monday at midnight New York time, with a podium and past winners",
+      "Challenge links that replay your race for a friend to beat",
+      "Six routes: Prospect Park, Brooklyn Bridge, Brooklyn Waterfront, Coney Island, a night ride and a two-lap endurance race",
+      "Ten unlockable jerseys, rider customization, achievements and personal records",
+      "Result images in four social sizes, with a QR code to the challenge",
+      "An assisted hold-to-pedal mode, ranked separately",
+    ],
+    aiNote: "The code was generated using AI tools under my direction.",
+    tech: ["JavaScript", "Canvas 2D", "Web Audio API", "Node.js", "Railway"],
+    process: [
+      "The race physics run at a fixed 120 steps a second and are shared by the browser and the server. The server re-plays every race from its recorded strokes, so a time sent by the browser is never trusted.",
+      "Riders are drawn and animated in code: the legs follow the pedals, the wheels turn with speed, and the scenery moves in layers.",
+      "No game engine or framework; the sounds are generated in the browser, with no audio files.",
+      "No accounts: a rider name and an anonymous player ID, with each player's best time kept once per board.",
+    ],
+    fixes: [
+      {
+        problem: "The game page jumped when the game loaded (layout shift 0.307).",
+        fix: "Reserved the game's space in the page before the script draws it.",
+        result: "Layout shift 0, and the page's Lighthouse performance score went from 85 to 100.",
+      },
+      {
+        problem: "Riders were drawn so large that the four of them covered each other at the start line.",
+        fix: "Sized the riders to the race area and widened the camera's view.",
+        result: "Opponents stay in view around your rider, with gap markers for riders off screen.",
+      },
+    ],
+    gallery: [
+      shot("sprint-results", "Cyblime Sprint results screen", 1000, 564),
+      shot("sprint-rider", "Cyblime Sprint rider customization", 720, 658),
+    ],
+    solution: "Visitors can race from the club's homepage in seconds, or open the full game for routes, leaderboards, the weekly challenge and challenges to friends. After each race, the game invites them to join the real club on Strava.",
+    outcomes: [
+      "Live on the club's homepage and at /sprint (December 27, 2026).",
+      "Balanced in automated tests: about 30 seconds at 3 clicks a second, 17 at 6 and 11 at 10.",
+      "Tested in Chrome, Firefox and Safari's engine at 14 screen widths, with touch, mouse and keyboard. Not yet tested on a physical phone.",
+    ],
+    todo: "Add real usage once people have played: races run, leaderboard entries, challenges sent.",
+    links: [{ label: "Play Cyblime Sprint", href: "https://web-production-abb25.up.railway.app/sprint" }],
   },
   {
     slug: "finguide",

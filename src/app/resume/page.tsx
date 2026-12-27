@@ -39,7 +39,7 @@ export default function Resume() {
         </section>
       ))}
       <h2>Projects</h2>
-      <ul>{projects.filter((p) => p.group !== "production" && !p.employer).map((p) => <li key={p.slug}><b>{p.title}</b>: {p.resumeLine ?? p.summary}</li>)}</ul>
+      <ul>{projects.filter((p) => p.group !== "production" && !p.employer && !p.hideOnResume).map((p) => <li key={p.slug}><b>{p.title}</b>: {p.resumeLine ?? p.summary}</li>)}</ul>
       <h2>Education and certifications</h2>
       <p><b>{education[0].name}</b>, {education[0].detail}</p>
       <p>{education.slice(1).map((e, i) => <span key={e.name}>{i ? " | " : ""}<b>{e.name}</b>, {e.detail}</span>)}</p>

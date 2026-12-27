@@ -37,6 +37,8 @@ export type Project = {
   overview: string;
   challenge?: string;
   background?: readonly string[];
+  aiNote?: string;
+  dropped?: readonly string[];
   fixes?: readonly { problem: string; fix: string; result: string }[];
   role: string[];
   tech: string[];
@@ -147,6 +149,7 @@ export const projects: Project[] = [
       "Built an options form so the crew can switch logos, the network mark and team name style without code",
       "Wrote a browser test harness with mock game data to check every state before import",
     ],
+    aiNote: "Built with AI coding help. I supplied the working stock package and our score bug, set the look, tested it and reported what failed. Claude wrote the code.",
     tech: ["HTML", "CSS", "JavaScript", "Hudl Production Truck", "Playwright"],
     process: [
       "Kept the original package's data bindings and bridge calls so nothing breaks in the control panel.",
@@ -191,6 +194,7 @@ export const projects: Project[] = [
       "Web control panel for teams, logos, possession, bonus, timeouts, half and final, with manual +1/+2/+3 when OCR is off",
       "ScoreBird mode that takes the same data straight from the scoreboard controller, no camera",
     ],
+    aiNote: "Built with AI coding help. I defined the problem, set what it had to read and how it had to behave on air, tested it and directed the changes. Claude wrote the code.",
     tech: ["Python", "OpenCV", "NumPy", "JavaScript", "vMix API", "HTML and CSS"],
     process: [
       "A new number has to be read on more than one frame before it goes on air; impossible values need many more.",
@@ -216,6 +220,11 @@ export const projects: Project[] = [
     summary: "A Windows app that runs three on-air graphics for Brooklyn College basketball in vMix, with one control page to fill and take them in and out.",
     cover: shot("bcg-stats", "Team stats board with shooting, rebounds, assists, turnovers, steals, blocks and leaders", 1000, 538),
     overview: "BC Team Stats is a single .exe. It starts a small local server, and vMix loads three of its pages as Web Browser inputs on overlay channels: a team stats board, a lower third and a game intro. The operator fills everything in from one control page and takes each graphic in or out from there, from the keyboard or from a Stream Deck.",
+    background: [
+      "I want to be able to run a whole live broadcast on my own: cameras, audio, graphics, scoreboard and monitoring. Every graphic run by hand is one more job on top of the rest, so I spent months looking at how software could take some of that work.",
+      "From July to October 2026 I looked at what we already had and what was out there: vMix, FloSports and Singular UNO, SIDEARM live stats as XML or JSON, StatCrew, Scorebird and Sportzcast. Several scoreboard integrations needed hardware wired to the gym scoreboard, which we don't have (\"No physical\"), and one only supported football. So I went with graphics that run as web pages inside vMix and need no new equipment.",
+      "In December I started with an overlay for Production Truck, switched it to vMix, which I'd be using, and grew it into this app.",
+    ],
     challenge: "A solo operator needs halftime and final stats, player names and a pregame matchup on screen without building graphics in vMix by hand during a game.",
     role: [
       "Team stats board: field goals, threes and free throws as made-attempts with percentages, plus rebounds, assists, turnovers, steals, blocks and each team's leader; any row can be hidden",
@@ -225,7 +234,20 @@ export const projects: Project[] = [
       "Control page with a live preview of what vMix sees, keyboard shortcuts (T, L, G, H, F) and an API for Stream Deck buttons",
       "Packaged as one Windows .exe with a plain how-to file; game data is saved next to it and survives a restart",
     ],
-    tech: ["Node.js", "JavaScript", "HTML and CSS", "vMix Web Browser inputs", "Server-sent events"],
+    aiNote: "Built with AI coding help. I set the requirements and the look, chose vMix, decided what to add and cut, rejected designs that didn't work and reported what failed in testing. Claude wrote the code and the packaging.",
+    fixes: [
+      { problem: "The first Production Truck package showed only a white screen.", fix: "The files were inside a subfolder instead of at the top of the package, so it was rebuilt with them at the root.", result: "Rebuilt package delivered; I moved the project to vMix soon after." },
+      { problem: "Setup needed Node.js installed and a batch file started before every game. I asked for a simpler way.", fix: "Packaged the server and graphics into one Windows .exe.", result: "Double-click the app, and the control page opens on its own." },
+      { problem: "A team without a logo left an empty badge on the graphics.", fix: "The team's abbreviation moves into the badge spot.", result: "Graphics look finished even before a logo is added." },
+      { problem: "A second game intro design couldn't show team logos and its center box didn't resize.", fix: "Went back to the first intro and replaced the VS badge with a logo I can pick.", result: "Team logos and a custom center logo both work." },
+    ],
+    dropped: [
+      "The score bug, cut from the app once the stats board, lower third and intro were the focus.",
+      "A second game intro design based on a reference image, replaced by the first design with a selectable center logo.",
+      "Highlighting the better team's number on each stat row, removed because I didn't like how it looked.",
+      "Filling the stats board automatically from the live stats feed, proposed but not built. Stats are typed in.",
+    ],
+    tech: ["Node.js", "JavaScript", "HTML and CSS", "vMix Web Browser inputs", "Server-sent events", "pkg"],
     process: [
       "Each graphic is its own page on its own vMix overlay channel, so they can be taken in and out independently.",
       "The control page pushes changes to the graphics instantly, and a graphic that reloads while on air comes back on its own.",

@@ -50,6 +50,7 @@ export default function Experience() {
                 <ul className="dots">{g.points.map((q) => <li key={q}>{q}</li>)}</ul>
                 {"evidence" in g && g.evidence && <p className="evidence"><Link href={g.evidence.href}>{g.evidence.label}</Link></p>}
                 {"evidence2" in g && g.evidence2 && <p className="evidence"><Link href={g.evidence2.href}>{g.evidence2.label}</Link></p>}
+                {"evidence3" in g && g.evidence3 && <p className="evidence"><Link href={g.evidence3.href}>{g.evidence3.label}</Link></p>}
               </section>
             ))}
           </div>

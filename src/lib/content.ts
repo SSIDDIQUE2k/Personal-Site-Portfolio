@@ -45,6 +45,10 @@ export type Project = {
   todo?: string;
   links: { label: string; href: string }[];
   gallery?: Shot[];
+  /** 4:3 image for the project card when the cover does not crop well. */
+  thumb?: Shot;
+  /** Shorter line for the one-page resume. */
+  resumeLine?: string;
   /** Before-and-after pairs; `live` says whether the redesign is published. */
   redesigns?: { page: string; live: boolean; before: Shot; after: Shot; beforeLabel: string; afterLabel: string }[];
   /** Work done as an employee; listed under that job on the resume rather than as a project. */
@@ -125,6 +129,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "basketball-scoreboard-overlay",
+    thumb: shot("scorebug-card", "Brooklyn College scoreboard overlay states", 1000, 750),
+    title: "Basketball scoreboard overlay",
+    kind: "Broadcast graphics for Brooklyn College",
+    group: "software",
+    employer: true,
+    summary: "A redesigned on-screen basketball scoreboard for Hudl Production Truck, in Brooklyn College colors, that keeps every live data connection of the original.",
+    cover: shot("scorebug-card", "Brooklyn College basketball scoreboard overlay: timeout banner, three-point animation and standard bar", 1000, 750),
+    overview: "A lower-third scoreboard overlay for basketball broadcasts in Hudl Production Truck. It replaces the stock design with a Brooklyn College look while keeping every data binding, form option and control-panel call of the original package.",
+    challenge: "The stock overlay looked dated, and any redesign had to keep working with Production Truck's live data and control panel during games.",
+    role: [
+      "Redesigned the scoreboard: maroon and gold theme, team-colored panels, fouls, bonus, possession and timeout indicators",
+      "Added a three-point animation, half and final states, and a neutral theme for other events",
+      "Built an options form so the crew can switch logos, the network mark and team name style without code",
+      "Wrote a browser test harness with mock game data to check every state before import",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Hudl Production Truck", "Playwright"],
+    process: [
+      "Kept the original package's data bindings and bridge calls so nothing breaks in the control panel.",
+      "Scores use fixed-width cells, so 0, 48, 99 and 105 all render without the bar shifting.",
+      "Turned-off cells collapse and the bar re-centers, from 810 to 1110 pixels wide.",
+      "Bundled its own font, with no external scripts, images or APIs.",
+    ],
+    solution: "A scoreboard that matches the program's colors and reads clearly at a glance, packaged as a file the crew imports into Production Truck.",
+    outcomes: ["Packaged and tested against mock game data, including overtime, timeouts, half and final."],
+    todo: "Confirm whether this overlay is in use on live broadcasts, and since when.",
+    links: [],
+    gallery: [
+      shot("scorebug-popup", "Scoreboard with FloSports mark and a timeout banner", 1000, 133),
+      shot("scorebug-three", "Three-point animation over the home team", 1000, 133),
+      shot("scorebug-final", "Scoreboard showing the final score", 1000, 133),
+    ],
+  },
+  {
     slug: "accounting-standards",
     title: "Accounting Standards Inc. website",
     kind: "Website upgrade for a Brooklyn accounting firm",
@@ -157,6 +195,7 @@ export const projects: Project[] = [
   },
   {
     slug: "david-and-sons-barbershop",
+    thumb: shot("david-card", "David & Sons Barbershop home page", 1000, 750),
     title: "David & Sons Barbershop",
     kind: "Business website",
     group: "web",
@@ -213,7 +252,36 @@ export const projects: Project[] = [
     links: [{ label: "Open the live site", href: "https://web-production-abb25.up.railway.app" }],
   },
   {
+    slug: "finguide",
+    thumb: shot("finguide-card", "FinGuide home page", 1000, 750),
+    title: "FinGuide",
+    kind: "AI web app",
+    resumeLine: "Django finance app with a retrieval-based AI assistant and calculators, deployed on AWS EC2.",
+    group: "software",
+    summary: "A financial literacy web app with an AI chat assistant that answers from a curated finance dataset, plus budget and loan calculators.",
+    cover: shot("finguide", "FinGuide home page", 1000, 672),
+    overview: "A Django web app that teaches personal finance. Its chat assistant retrieves relevant entries from a financial literacy dataset before answering, and its calculators handle budgets, compound interest, loans and investment growth.",
+    challenge: "General chatbots can give confident but wrong money advice. The assistant needed to answer from a known dataset and stay useful when the AI model is unavailable.",
+    role: ["Designed and built the app: Django backend, retrieval pipeline, chat interface and calculators"],
+    tech: ["Python", "Django", "LangChain", "Ollama (Llama 3.2)", "Chroma", "Docker", "AWS"],
+    process: [
+      "Retrieval-augmented generation: the assistant looks up matching dataset entries and answers from them.",
+      "A simple keyword search takes over when the vector search or model is unavailable.",
+      "Budget and loan calculations run on the server, independent of the AI.",
+      "Packaged with Docker, with notes for deploying on AWS.",
+    ],
+    solution: "One place to ask money questions and run the numbers, with answers grounded in a curated dataset.",
+    outcomes: ["Deployed during the capstone on an AWS EC2 instance (t3.small).", "Screenshots are from a local run on December 26, 2026, with the AI model switched off."],
+    todo: "Confirm which program this capstone was for (AWS re/Start or Headstarter), and add a live link if it is deployed.",
+    links: [{ label: "Source on GitHub", href: "https://github.com/SSIDDIQUE2k/FinGuide-Final_Capstone-" }],
+    gallery: [
+      shot("finguide-chat", "FinGuide AI chat assistant", 1000, 672),
+      shot("finguide-budget", "FinGuide budget calculator with a $5,000 income", 1000, 672),
+    ],
+  },
+  {
     slug: "osrs-coach",
+    thumb: shot("osrs-card", "OSRS Coach sidebar panel", 1000, 750),
     title: "OSRS Coach",
     kind: "Software",
     group: "software",
@@ -327,6 +395,7 @@ export const bc = {
         "Stream through FloSports since 2026; troubleshoot cameras, audio, network and stream issues live.",
       ],
       evidence: { label: "Behind the Broadcast: 2020 to 2026", href: "/work/athletics-broadcasts#behind-the-broadcast" },
+      evidence2: { label: "Basketball scoreboard overlay", href: "/work/basketball-scoreboard-overlay" },
     },
   ],
 };
@@ -337,7 +406,7 @@ export const factChecks = [
   "More than 60 live events a year (your notes say 60+; an older resume said 50 to 60).",
 ];
 
-export type Job = { when?: string; whenPending?: string; title: string; org: string; place: string; points: string[]; todo?: string };
+export type Job = { when?: string; whenPending?: string; title: string; org: string; place: string; points: string[]; todo?: string; /** points also covered by the Skills list, left off the one-page PDF */ resumeSkip?: string[] };
 export const experience: Job[] = [
   {
     when: "September 2023 to now",
@@ -368,6 +437,7 @@ export const experience: Job[] = [
       "Supported Jira, Confluence and internal knowledge-management systems, working with developers, product managers and business staff.",
       "Worked with React, JavaScript, Azure services, Excel and SQL.",
     ],
+    resumeSkip: ["Worked with React, JavaScript, Azure services, Excel and SQL."],
     todo: "Your notes also use \"Operations & Software Engineering Intern\". Use the title on your offer letter.",
   },
   {
@@ -395,7 +465,7 @@ export const skills = [
   ["Live production", "vMix, OBS Studio, Hudl Focus, FloSports, SIDEARM Live Stats, NDI, SDI, audio, switching"],
   ["Web and software", "JavaScript, React, Next.js, HTML, CSS, Python, Java, SQL, SIDEARM Sports CMS"],
   ["Cloud and systems", "AWS (Certified Cloud Practitioner), Azure, Cloudflare, Vercel, Railway, Git and GitHub"],
-  ["Operations and administration", "CUNYBuy procurement, vendor coordination, software renewals, scheduling, project coordination, Excel, Google Workspace, QuickBooks, Jira, Confluence"],
+  ["Operations and administration", "CUNYBuy procurement, vendor coordination, software renewals, project coordination, Excel, Google Workspace, QuickBooks, Jira"],
 ];
 export const webServices = [
   { name: "Business websites", text: "A site that shows what you offer, where you are and how to book or call, built for phones first." },

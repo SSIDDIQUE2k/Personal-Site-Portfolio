@@ -55,7 +55,7 @@ export default function Home() {
       <section className="pad" id="work" aria-labelledby="work-h">
         <div className="w">
           <h2 id="work-h">Websites and software</h2>
-          <p className="sub">The pages I run on the Brooklyn College Athletics site, websites for Brooklyn businesses and a club, and a Java plugin with privacy controls and tests.</p>
+          <p className="sub">Pages and broadcast graphics for Brooklyn College Athletics, websites for Brooklyn businesses and a club, an AI finance app and a Java plugin with tests.</p>
           <div className="cards">{built.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
           <p className="actions"><Link className="btn" href="/websites">Website & Software Services</Link></p>
         </div>

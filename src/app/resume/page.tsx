@@ -35,11 +35,11 @@ export default function Resume() {
         <section className="cv-job" key={x.org}>
           <div className="cv-line"><b>{x.org}</b><span>{x.place}</span></div>
           <div className="cv-line"><i>{x.title}</i><span>{x.when ?? ""}</span></div>
-          {x.points.length > 0 && <ul>{x.points.map((q) => <li key={q}>{q}</li>)}</ul>}
+          {x.points.length > 0 && <ul>{x.points.filter((q) => !x.resumeSkip?.includes(q)).map((q) => <li key={q}>{q}</li>)}</ul>}
         </section>
       ))}
       <h2>Projects</h2>
-      <ul>{projects.filter((p) => p.group !== "production" && !p.employer).map((p) => <li key={p.slug}><b>{p.title}</b>: {p.summary}</li>)}</ul>
+      <ul>{projects.filter((p) => p.group !== "production" && !p.employer).map((p) => <li key={p.slug}><b>{p.title}</b>: {p.resumeLine ?? p.summary}</li>)}</ul>
       <h2>Education and certifications</h2>
       <p><b>{education[0].name}</b>, {education[0].detail}</p>
       <p>{education.slice(1).map((e, i) => <span key={e.name}>{i ? " | " : ""}<b>{e.name}</b>, {e.detail}</span>)}</p>

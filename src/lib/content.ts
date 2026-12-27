@@ -254,8 +254,10 @@ export const projects: Project[] = [
       "Halftime, end-of-period and final titles are one click, so the board is ready the moment the period ends.",
     ],
     solution: "Stats, names and the matchup go on air from one page in a few clicks, without touching vMix's title editor during the game.",
-    outcomes: ["Screenshots are from running the app on December 26, 2026, with a sample game and placeholder logos entered by hand."],
-    todo: "Confirm whether BC Graphics has been used on a live broadcast yet.",
+    outcomes: [
+      "Used on air in Brooklyn College basketball broadcasts.",
+      "Screenshots are from running the app on December 26, 2026, with a sample game and placeholder logos entered by hand.",
+    ],
     links: [],
     gallery: [
       shot("bcg-intro", "Game intro with both teams, records, conference and venue line", 1000, 427),

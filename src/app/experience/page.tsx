@@ -37,7 +37,7 @@ export default function Experience() {
           <ul className="roles">
             {bc.roles.map((r) => (
               <li key={r.title}>
-                <b>{r.title}</b>{"note" in r && r.note ? <span> ({r.note})</span> : null}<span className="when">{r.when}</span>
+                <b>{r.title}</b><span className="when">{r.when}</span>
                 <Confirm todo={"todo" in r ? r.todo : undefined} />
               </li>
             ))}

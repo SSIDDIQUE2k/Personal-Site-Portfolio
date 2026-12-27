@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import DemoVideo from "@/components/DemoVideo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CoachDemo } from "@/components/CoachDemo";
@@ -37,7 +38,7 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </header>
       {p.group === "production" && <BehindTheBroadcast />}
-      {p.video && <figure className="reel w pad-s"><video controls preload="none" playsInline poster={p.video.poster} src={p.video.src} /><figcaption>{p.video.caption}</figcaption></figure>}
+      {p.video && <figure className="reel w pad-s">{p.video.demo ? <DemoVideo src={p.video.src} poster={p.video.poster} label={p.title + " demo"} /> : <video controls preload="none" playsInline poster={p.video.poster} src={p.video.src} />}<figcaption>{p.video.caption}</figcaption></figure>}
       {p.slug === "osrs-coach" && <div className="w pad-s"><CoachDemo /></div>}
       <div className="w split pad">
         <div className="text">

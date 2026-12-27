@@ -58,7 +58,7 @@ export type Project = {
   /** Work done as an employee; listed under that job on the resume rather than as a project. */
   employer?: boolean;
   /** A clip in /public, e.g. { src: "/work/reel.mp4", poster: "/work/reel.jpg", caption: "..." }. Shown only when set. */
-  video?: { src: string; poster: string; caption: string };
+  video?: { src: string; poster: string; caption: string; demo?: boolean };
 };
 
 const shot = (file: string, alt: string, w: number, h: number): Shot => ({ src: `/work/${file}.jpg`, alt, w, h });
@@ -139,6 +139,7 @@ export const projects: Project[] = [
     kind: "Broadcast graphics for Brooklyn College",
     group: "software",
     employer: true,
+    video: { src: "/work/demo-overlay.mp4", poster: "/work/demo-overlay.jpg", caption: "Demo, 24 seconds, no sound: the overlay running on mock game data in a browser test page. Clock, a three-pointer, the bonus, a timeout, the popup bar, then the final.", demo: true },
     summary: "A redesigned on-screen basketball scoreboard for Hudl Production Truck, in Brooklyn College colors, that keeps every live data connection of the original.",
     cover: shot("scorebug-card", "Brooklyn College basketball scoreboard overlay: timeout banner, three-point animation and standard bar", 1000, 750),
     overview: "A lower-third scoreboard overlay for basketball broadcasts in Hudl Production Truck. It replaces the stock design with a Brooklyn College look while keeping every data binding, form option and control-panel call of the original package.",
@@ -173,6 +174,7 @@ export const projects: Project[] = [
     group: "software",
     employer: true,
     thumb: shot("scoreocr-card", "On-screen scoreboard driven by Scoreboard OCR, over the package's illustrated test background", 1000, 750),
+    video: { src: "/work/demo-ocr.mp4", poster: "/work/demo-ocr.jpg", caption: "Demo, 36 seconds, no sound: Scoreboard OCR reading a scoreboard video in real time and updating the vMix graphic. The LED board is computer-drawn for the demo; the OCR, control panel and graphic are the real package.", demo: true },
     summary: "A Python tool that reads the gym's LED scoreboard from a camera and updates the on-air scoreboard in vMix, with a control panel for everything else.",
     cover: shot("scoreocr-control", "Scoreboard OCR control panel with a sample game", 1000, 714),
     overview: "A camera points at the gym scoreboard. The tool reads the score, clock, period and fouls several times a second and drives the Brooklyn College scoreboard graphic in vMix, so the solo operator doesn't have to type scores during a game.",
@@ -217,6 +219,7 @@ export const projects: Project[] = [
     group: "software",
     employer: true,
     thumb: shot("bcg-card", "Team stats board from BC Graphics, showing a sample York at Brooklyn final", 1000, 750),
+    video: { src: "/work/demo-bcg.mp4", poster: "/work/demo-bcg.jpg", caption: "Demo, 26 seconds, no sound: BC Graphics' real control page and graphics running a sample game. Team stats goes on air, a stat is changed live, then the lower third and the game intro.", demo: true },
     summary: "A Windows app that runs three on-air graphics for Brooklyn College basketball in vMix, with one control page to fill and take them in and out.",
     cover: shot("bcg-stats", "Team stats board with shooting, rebounds, assists, turnovers, steals, blocks and leaders", 1000, 538),
     overview: "BC Team Stats is a single .exe. It starts a small local server, and vMix loads three of its pages as Web Browser inputs on overlay channels: a team stats board, a lower third and a game intro. The operator fills everything in from one control page and takes each graphic in or out from there, from the keyboard or from a Stream Deck.",

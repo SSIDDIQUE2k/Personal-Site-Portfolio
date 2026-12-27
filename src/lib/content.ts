@@ -253,7 +253,7 @@ export const bc = {
   place: "Brooklyn, NY",
   when: "June 2022 to now",
   roles: [
-    { title: "Sports Information Assistant and Athletics Rental Supervisor", note: "College Assistant title", when: "2026 to now", todo: "Add the month in 2026 you were appointed." },
+    { title: "Sports Information Assistant and Athletics Rental Supervisor", when: "2026 to now", todo: "Add the month in 2026 you were appointed." },
     { title: "Technical Producer, now solo technical operator for broadcasts", when: "Current" },
     { title: "Recreation Aide, then Game Crew, then Production Staff", when: "From June 2022", todo: "Add the year you moved into each role if you want the dates shown." },
   ],

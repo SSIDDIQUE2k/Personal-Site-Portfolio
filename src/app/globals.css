@@ -340,3 +340,7 @@ body > footer a { display: inline-block; padding-block: 6px; margin-right: 18px;
 .redesigns img { width: 100%; height: auto; border: 1px solid var(--line); }
 .redesigns figcaption { margin-top: 6px; font-size: 0.9rem; }
 @media (max-width: 640px) { .redesigns .ba { grid-template-columns: 1fr; } }
+
+.fixes { list-style: none; padding: 0; margin: 0 0 2rem; }
+.fixes li { border-left: 3px solid currentColor; padding: .1rem 0 .1rem 1rem; margin: 0 0 1.25rem; }
+.fixes li p { margin: 0 0 .35rem; }

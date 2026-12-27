@@ -41,9 +41,11 @@ export default async function CaseStudy({ params }: Props) {
       {p.slug === "osrs-coach" && <div className="w pad-s"><CoachDemo /></div>}
       <div className="w split pad">
         <div className="text">
+          {p.background && <><h2>Why I built it</h2>{p.background.map((t) => <p key={t}>{t}</p>)}</>}
           {p.challenge && <><h2>The challenge</h2><p>{p.challenge}</p></>}
           <h2>My responsibilities</h2><List items={p.role} />
           {p.process && <><h2>How it was built</h2><List items={p.process} /></>}
+          {p.fixes && <><h2>Problems and fixes</h2><ul className="fixes">{p.fixes.map((f) => <li key={f.problem}><p><strong>Problem:</strong> {f.problem}</p><p><strong>Fix:</strong> {f.fix}</p><p><strong>Result:</strong> {f.result}</p></li>)}</ul></>}
           <h2>The solution</h2><p>{p.solution}</p>
           <h2>Outcome</h2><List items={p.outcomes} />
           <h2>Technologies</h2><p>{p.tech.join(", ")}</p>

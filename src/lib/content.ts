@@ -36,6 +36,8 @@ export type Project = {
   phone?: Shot;
   overview: string;
   challenge?: string;
+  background?: readonly string[];
+  fixes?: readonly { problem: string; fix: string; result: string }[];
   role: string[];
   tech: string[];
   process?: string[];
@@ -172,6 +174,16 @@ export const projects: Project[] = [
     cover: shot("scoreocr-control", "Scoreboard OCR control panel with a sample game", 1000, 714),
     overview: "A camera points at the gym scoreboard. The tool reads the score, clock, period and fouls several times a second and drives the Brooklyn College scoreboard graphic in vMix, so the solo operator doesn't have to type scores during a game.",
     challenge: "The main camera runs about five seconds behind the scoreboard camera, the LED board shows unlit bulbs that look like 8s, and a solo operator can't keep score by hand while switching a broadcast.",
+    background: [
+      "As technical producer, and often the only operator, I switch cameras, run audio and graphics and watch the program output at the same time. Typing scores into a scorebug is one more job, and it's the one that falls behind when something else needs attention.",
+      "I wanted the scoreboard to update from data that already exists instead of being entered a second time. My first try was a browser scorebug for vMix meant to pull from SIDEARM live stats. The design and a manual control panel worked, but the live feed was never confirmed working. Scoreboard OCR reads the gym's own scoreboard instead.",
+    ],
+    fixes: [
+      { problem: "In the first scorebug, changing the score meant editing the code.", fix: "Added a control panel inside the graphic, shown and hidden with the C key.", result: "Scores could be changed during a game, but by hand, which didn't solve the real problem." },
+      { problem: "The LED board's unlit bulbs are faintly visible, so the reader saw extra segments and turned digits into 8s.", fix: "Only clearly lit segments count, and a blank fouls field reads as zero.", result: "Digits are read from the lit segments only." },
+      { problem: "A single bad frame could put a wrong score on air.", fix: "A new value has to be read on more than one frame before it's used, and impossible jumps need many more.", result: "One-frame misreads don't reach the graphic." },
+      { problem: "The main camera runs about five seconds behind the scoreboard camera, so the score changed before viewers saw the basket.", fix: "A sync delay holds each new value until the main camera catches up, adjustable live from the control panel.", result: "The score changes when the basket appears on screen." },
+    ],
     role: [
       "Seven-segment reader for the LED board, with per-field boxes set once per venue",
       "Filters out unlit \"ghost\" bulbs and reads a blank fouls field as zero",

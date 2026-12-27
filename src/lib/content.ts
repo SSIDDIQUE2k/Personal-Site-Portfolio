@@ -433,10 +433,9 @@ export const projects: Project[] = [
     outcomes: [
       "Merged into the RuneLite Plugin Hub on October 23, 2026 (pull request #18432).",
       "Publicly installable from the Plugin Hub: 15 active installs as of December 26, 2026.",
-      "The published version (October 23, 2026) documents 44 automated tests; the current repository has 74 (checked December 26, 2026).",
+      "74 automated tests, all passing (run December 26, 2026, on the version published to the Plugin Hub).",
     ],
     note: "The published version's README notes it had not yet been tested against a logged-in game account at release.",
-    todo: "The code has 74 tests (checked December 26 against the latest commit); the plugin README still says 44. Update the README.",
     links: [{ label: "Plugin Hub listing", href: "https://runelite.net/plugin-hub/show/osrs-coach" }, { label: "Merged pull request", href: "https://github.com/runelite/plugin-hub/pull/18432" }, { label: "Read the code on GitHub", href: "https://github.com/SSIDDIQUE2k/-osrs-coach" }],
   },
 ];

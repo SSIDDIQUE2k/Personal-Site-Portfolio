@@ -152,9 +152,8 @@ export const projects: Project[] = [
       "Turned-off cells collapse and the bar re-centers, from 810 to 1110 pixels wide.",
       "Bundled its own font, with no external scripts, images or APIs.",
     ],
-    solution: "A scoreboard that matches the program's colors and reads clearly at a glance, packaged as a file the crew imports into Production Truck.",
-    outcomes: ["Packaged and tested against mock game data, including overtime, timeouts, half and final."],
-    todo: "Confirm whether this overlay is in use on live broadcasts, and since when.",
+    solution: "A scoreboard that matches the program's colors and reads clearly at a glance, imported into Production Truck and used on game broadcasts.",
+    outcomes: ["Used on air in Brooklyn College basketball broadcasts.", "Tested against mock game data first, including overtime, timeouts, half and final."],
     links: [],
     gallery: [
       shot("scorebug-popup", "Scoreboard with FloSports mark and a timeout banner", 1000, 133),

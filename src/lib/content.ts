@@ -8,7 +8,7 @@ export const site = {
   role: "Technical Producer, Web & Software Developer",
   url: "https://www.ssiddique2k.com",
   description:
-    "Shazib Siddique (SSIDDIQUE2K) is a technical producer and web and software developer in Brooklyn, New York: live sports and event production, business websites and software.",
+    "Shazib Siddique (SSIDDIQUE2K) is a technical producer and web and software developer in Brooklyn, New York: live sports and event production, business websites and software, and business operations.",
   email: "siddiqueshazib5@gmail.com",
   phone: "(646) 801-0626",
   phoneHref: "tel:+16468010626",
@@ -40,7 +40,8 @@ export type Project = {
   aiNote?: string;
   dropped?: readonly string[];
   fixes?: readonly { problem: string; fix: string; result: string }[];
-  role: string[];
+  role?: string[];
+  features?: readonly string[];
   tech: string[];
   process?: string[];
   solution: string;
@@ -95,14 +96,21 @@ export const projects: Project[] = [
     group: "web",
     summary: "Redesigns of the department's pages: Recreation Center, Intramurals and Athletic History are live, and five more are built and ready.",
     cover: shot("bc-recreation", "Brooklyn College Recreation Center page with facility hours", 1000, 1171),
-    overview: "I redesign pages on the Brooklyn College Athletics site, which runs on the SIDEARM Sports CMS. Each is hand-built in HTML, CSS and JavaScript to work inside the CMS editor, and I keep the published ones up to date.",
+    overview: "I redesign pages on the Brooklyn College Athletics site, which runs on the SIDEARM Sports CMS. Each page is built in HTML, CSS and JavaScript to work inside the CMS editor, and I keep the published ones up to date.",
     challenge: "The CMS editor allows no gradients or shadows and re-writes markup it does not expect, which can break scripts saved through its visual toolbar. Some pages also had to be updated by staff without touching code.",
     role: [
-      "Recreation Center (live): hours for every facility, the pool lane schedule, and holiday and closure dates, updated through the year",
-      "Intramurals (live): league schedule, how-to-join steps and the Instagram feed; built a manual bracket when the IMLeagues embed was blocked",
+      "Redesign the department's pages to work within the CMS editor's limits: solid colors, no shadows, edits through source view",
+      "Keep Recreation Center hours, the pool schedule and closure dates current through the year",
+      "Publish and maintain the pages",
+      "Diagnose problems on the live pages and get them fixed, from a closures table that would not render to scripts the editor was corrupting",
+    ],
+    features: [
+      "Recreation Center (live): hours for every facility, the pool lane schedule, and holiday and closure dates",
+      "Intramurals (live): league schedule, how-to-join steps and the Instagram feed, with a manual bracket in place of a blocked IMLeagues embed",
       "Athletic History (live): a hub page and sport-by-sport pages driven by an admin table staff can edit without code, with a photo lightbox",
       "Ready to publish: Facility Rentals, Hall of Fame, Athletic Training, Compliance and Membership Fees",
     ],
+    aiNote: "Code on some pages is my own; on others it was generated using AI tools under my direction.",
     tech: ["HTML", "CSS", "JavaScript", "SIDEARM Sports CMS", "MutationObserver", "Elfsight"],
     process: [
       "Pages go in through the editor's source view so the CMS does not corrupt the markup.",
@@ -145,12 +153,18 @@ export const projects: Project[] = [
     overview: "A lower-third scoreboard overlay for basketball broadcasts in Hudl Production Truck. It replaces the stock design with a Brooklyn College look while keeping every data binding, form option and control-panel call of the original package.",
     challenge: "The stock overlay looked dated, and any redesign had to keep working with Production Truck's live data and control panel during games.",
     role: [
-      "Redesigned the scoreboard: maroon and gold theme, team-colored panels, fouls, bonus, possession and timeout indicators",
-      "Added a three-point animation, half and final states, and a neutral theme for other events",
-      "Built an options form so the crew can switch logos, the network mark and team name style without code",
-      "Wrote a browser test harness with mock game data to check every state before import",
+      "Defined the redesign: Brooklyn College maroon and gold, team-colored panels and the indicators the crew needed",
+      "Required every Production Truck data connection to keep working, so the crew's workflow didn't change",
+      "Supplied the stock package and our score bug as the starting point",
+      "Tested each version and put it on air",
     ],
-    aiNote: "Built with AI coding help. I supplied the working stock package and our score bug, set the look, tested it and reported what failed. Claude wrote the code.",
+    features: [
+      "Maroon and gold theme with team-colored panels and fouls, bonus, possession and timeout indicators",
+      "Three-point animation, half and final states, and a neutral theme for other events",
+      "Options form so the crew can switch logos, the network mark and team name style without code",
+      "Checked against mock game data in a browser test page before import",
+    ],
+    aiNote: "The code was generated using AI tools under my direction.",
     tech: ["HTML", "CSS", "JavaScript", "Hudl Production Truck", "Playwright"],
     process: [
       "Kept the original package's data bindings and bridge calls so nothing breaks in the control panel.",
@@ -189,14 +203,14 @@ export const projects: Project[] = [
       { problem: "A single bad frame could put a wrong score on air.", fix: "A new value has to be read on more than one frame before it's used, and impossible jumps need many more.", result: "One-frame misreads don't reach the graphic." },
       { problem: "The main camera runs about five seconds behind the scoreboard camera, so the score changed before viewers saw the basket.", fix: "A sync delay holds each new value until the main camera catches up, adjustable live from the control panel.", result: "The score changes when the basket appears on screen." },
     ],
-    role: [
+    features: [
       "Seven-segment reader for the LED board, with per-field boxes set once per venue",
       "Filters out unlit \"ghost\" bulbs and reads a blank fouls field as zero",
       "Sync delay that holds each new value until the delayed main camera shows the same moment, adjustable live",
       "Web control panel for teams, logos, possession, bonus, timeouts, half and final, with manual +1/+2/+3 when OCR is off",
       "ScoreBird mode that takes the same data straight from the scoreboard controller, no camera",
     ],
-    aiNote: "Built with AI coding help. I defined the problem, set what it had to read and how it had to behave on air, tested it and directed the changes. Claude wrote the code.",
+    aiNote: "The code was generated using AI tools under my direction.",
     tech: ["Python", "OpenCV", "NumPy", "JavaScript", "vMix API", "HTML and CSS"],
     process: [
       "A new number has to be read on more than one frame before it goes on air; impossible values need many more.",
@@ -229,7 +243,7 @@ export const projects: Project[] = [
       "In December I started with an overlay for Production Truck, switched it to vMix, which I'd be using, and grew it into this app.",
     ],
     challenge: "A solo operator needs halftime and final stats, player names and a pregame matchup on screen without building graphics in vMix by hand during a game.",
-    role: [
+    features: [
       "Team stats board: field goals, threes and free throws as made-attempts with percentages, plus rebounds, assists, turnovers, steals, blocks and each team's leader; any row can be hidden",
       "Lower third with saved presets, a timed auto take-out and a button that fills it from the stat leaders",
       "Game intro with team records, a venue and time line and a selectable center logo",
@@ -237,7 +251,7 @@ export const projects: Project[] = [
       "Control page with a live preview of what vMix sees, keyboard shortcuts (T, L, G, H, F) and an API for Stream Deck buttons",
       "Packaged as one Windows .exe with a plain how-to file; game data is saved next to it and survives a restart",
     ],
-    aiNote: "Built with AI coding help. I set the requirements and the look, chose vMix, decided what to add and cut, rejected designs that didn't work and reported what failed in testing. Claude wrote the code and the packaging.",
+    aiNote: "The code and Windows packaging were generated using AI tools under my direction.",
     fixes: [
       { problem: "The first Production Truck package showed only a white screen.", fix: "The files were inside a subfolder instead of at the top of the package, so it was rebuilt with them at the root.", result: "Rebuilt package delivered; I moved the project to vMix soon after." },
       { problem: "Setup needed Node.js installed and a batch file started before every game. I asked for a simpler way.", fix: "Packaged the server and graphics into one Windows .exe.", result: "Double-click the app, and the control page opens on its own." },
@@ -279,11 +293,16 @@ export const projects: Project[] = [
     overview: "Accounting Standards Inc. is a tax, bookkeeping and payroll firm on Coney Island Avenue in Brooklyn. I upgraded its existing site instead of replacing it, keeping the firm's look and logo.",
     challenge: "The site needed to tell visitors faster what the firm does and who runs it, give clients practical tools for tax season, and close gaps in how its admin pages and data were handled.",
     role: [
-      "Rewrote the home page around the firm's services and its founder, with call and consultation buttons",
-      "Added a tax calendar with federal and New York dates that visitors can add to their own calendar",
-      "Added a document checklist, service pages, privacy and terms pages, and a page for broken links",
-      "Locked the admin routes, stopped tracking account data in the repository and updated Next.js",
+      "Led the upgrade: set the scope from a review of the firm's site and local competitors",
+      "Reviewed every change in a private preview before it goes to the owner",
     ],
+    features: [
+      "Home page built around the firm's services and its founder, with call and consultation buttons",
+      "Tax calendar with federal and New York dates that visitors can add to their own calendar",
+      "Document checklist, service pages, privacy and terms pages, and a page for broken links",
+      "Admin routes locked, account data removed from the repository and Next.js updated",
+    ],
+    aiNote: "The code was generated using AI tools under my direction.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Resend", "Neon Postgres"],
     process: [
       "Read through the existing code and ran it locally before changing anything.",
@@ -292,7 +311,6 @@ export const projects: Project[] = [
     ],
     solution: "Visitors see the firm's services, the next tax deadline and how to book within the first screen, and clients get a calendar and checklist they can use during tax season.",
     outcomes: ["The upgrade is built and ready for the owner's approval. The live site has not changed yet."],
-    todo: "Confirm the firm is fine with showing this work, and whether you also built the original site.",
     links: [],
     redesigns: [
       { page: "Home page", live: false, beforeLabel: "Live now", afterLabel: "My upgrade", before: shot("acc-before", "Accounting Standards home page, live now", 720, 646), after: shot("acc-after", "Accounting Standards home page, my upgrade", 720, 646) },
@@ -310,9 +328,11 @@ export const projects: Project[] = [
     phone: shot("david-phone", "David & Sons Barbershop on a phone", 378, 2100),
     overview: "A one-page website for a family barbershop on Cortelyou Road in Brooklyn.",
     challenge: "Customers need to see services and prices, read reviews and book a chair from a phone. The old site was tied to an account the shop could no longer reach.",
-    role: ["Rebuilt the website", "Connected Booksy booking", "Added customer reviews", "Moved the site to the shop's own GitHub and Cloudflare accounts"],
+    role: ["Built and launched the shop's website as client work", "Connected Booksy booking", "Moved hosting to the shop's own GitHub and Cloudflare accounts after the old account was lost", "Maintain the site"],
+    features: ["Services and prices matched to the shop's Booksy listing", "Google reviews on the page", "Booking one tap away on a phone"],
+    aiNote: "The code was generated using AI tools under my direction.",
     tech: ["HTML", "CSS", "JavaScript", "Booksy", "Cloudflare Pages", "GitHub"],
-    process: ["Rebuilt the site in plain HTML, CSS and JavaScript with no build step.", "Matched services and prices to the shop's Booksy listing.", "Set up automatic deployment from GitHub."],
+    process: ["Plain HTML, CSS and JavaScript with no build step.", "Deploys automatically from the shop's GitHub repository to Cloudflare Pages."],
     solution: "A fast, simple site the shop owns and can point customers to, with booking one tap away.",
     outcomes: ["Live at david-and-sons-barbershop.pages.dev, with Booksy booking and Google reviews on the page (checked December 26, 2026).", "Hosted on accounts the shop owns, so it no longer depends on anyone else's login."],
     todo: "Add a one-line quote from David, and any result he has noticed (bookings, calls).",
@@ -328,7 +348,8 @@ export const projects: Project[] = [
     phone: shot("nc-phone", "N&C Reset Remodeling on a phone", 390, 2600),
     overview: "A company website for N & C Reset Remodeling Corp in Brooklyn, a commercial remodeling and retail services company.",
     challenge: "The site needed to present the company's services, take quote requests and list job openings.",
-    role: ["Built the site (credited in its footer as SSIDDIQUE2k)"],
+    role: ["Wrote the build specification and directed the build", "Launched the company's seven-page site, credited in its footer as SSIDDIQUE2k"],
+    aiNote: "The code was generated using AI tools from my build specification.",
     tech: ["HTML", "CSS", "JavaScript", "Vercel"],
     solution: "Visitors can learn what the company does, request a quote or apply to join the team.",
     outcomes: ["Live on the company's own domain with seven pages: home, about, services, careers, contact, privacy and terms, and quote requests throughout (checked December 26, 2026)."],
@@ -345,7 +366,8 @@ export const projects: Project[] = [
     phone: shot("cyblime-phone", "Cyblime Cycling Club on a phone", 390, 1790),
     overview: "A website for a Brooklyn cycling club that welcomes riders of every level.",
     challenge: "The site needed to welcome riders of every level and connect them to the club's Strava group.",
-    role: ["Designed and built the site and its small Node.js server"],
+    role: ["Client work for the club: chose a fresh rebuild to replace the old Django site, with live Strava stats and an animated landing page", "Set up the Strava connection, and host and maintain the site on Railway"],
+    aiNote: "The code was generated using AI tools under my direction.",
     tech: ["HTML", "CSS", "JavaScript", "Node.js", "Strava API", "Railway"],
     process: [
       "Club stats come from Strava through the server and are cached for a few minutes, so most visits do not wait on Strava.",
@@ -362,13 +384,14 @@ export const projects: Project[] = [
     thumb: shot("finguide-card", "FinGuide home page", 1000, 750),
     title: "FinGuide",
     kind: "AI web app",
-    resumeLine: "Django finance app with a retrieval-based AI assistant and calculators, deployed on AWS EC2.",
+    resumeLine: "Team capstone (AWS re/Start): Django finance app with an AI assistant, deployed on AWS EC2.",
     group: "software",
     summary: "A financial literacy web app with an AI chat assistant that answers from a curated finance dataset, plus budget and loan calculators.",
     cover: shot("finguide", "FinGuide home page", 1000, 672),
     overview: "A Django web app that teaches personal finance. Its chat assistant retrieves relevant entries from a financial literacy dataset before answering, and its calculators handle budgets, compound interest, loans and investment growth.",
     challenge: "General chatbots can give confident but wrong money advice. The assistant needed to answer from a known dataset and stay useful when the AI model is unavailable.",
-    role: ["Designed and built the app: Django backend, retrieval pipeline, chat interface and calculators"],
+    role: ["Built with my capstone team for AWS re/Start (Per Scholas)"],
+    aiNote: "Team project. I wrote parts of the code, with assistance from AI tools.",
     tech: ["Python", "Django", "LangChain", "Ollama (Llama 3.2)", "Chroma", "Docker", "AWS"],
     process: [
       "Retrieval-augmented generation: the assistant looks up matching dataset entries and answers from them.",
@@ -378,7 +401,6 @@ export const projects: Project[] = [
     ],
     solution: "One place to ask money questions and run the numbers, with answers grounded in a curated dataset.",
     outcomes: ["Deployed during the capstone on an AWS EC2 instance (t3.small).", "Screenshots are from a local run on December 26, 2026, with the AI model switched off."],
-    todo: "Confirm which program this capstone was for (AWS re/Start or Headstarter), and add a live link if it is deployed.",
     links: [{ label: "Source on GitHub", href: "https://github.com/SSIDDIQUE2k/FinGuide-Final_Capstone-" }],
     gallery: [
       shot("finguide-chat", "FinGuide AI chat assistant", 1000, 672),
@@ -389,20 +411,33 @@ export const projects: Project[] = [
     slug: "osrs-coach",
     thumb: shot("osrs-card", "OSRS Coach sidebar panel", 1000, 750),
     title: "OSRS Coach",
-    kind: "Software",
+    kind: "Open-source RuneLite plugin",
     group: "software",
-    summary: "A Java plugin for the RuneLite game client that suggests one clear next step, with privacy controls and automated tests.",
+    resumeLine: "Java plugin for the RuneLite client, accepted into the official Plugin Hub.",
+    summary: "A Java plugin for the RuneLite game client, accepted into the official Plugin Hub after technical review. It suggests one clear next step for a player's account, with sources and privacy controls.",
     cover: shot("osrs", "OSRS Coach sidebar panel in mock mode", 242, 820),
-    overview: "A sidebar plugin for the RuneLite client for Old School RuneScape that gives beginner-friendly advice with source links. It never plays the game for you.",
+    overview: "A sidebar plugin for the RuneLite client for Old School RuneScape, accepted into the official Plugin Hub. It gives beginner-friendly advice with source links and never plays the game for you.",
     challenge: "New players get long, conflicting guides. They need one next step that fits their own account, without giving up their privacy.",
-    role: ["Designed and built the plugin"],
+    role: [
+      "Defined the plugin: advice only and no game input, bank data off by default, and a clearly labeled mock mode",
+      "Tested it with Groq, Gemini and Hugging Face API keys",
+      "Submitted it to the RuneLite Plugin Hub and took it through technical review",
+    ],
+    aiNote: "The code was generated using AI tools under my direction.",
+    fixes: [
+      { problem: "The RuneLite reviewer rejected the use of Thread.sleep and Thread.interrupt in the plugin's retry logic.", fix: "Retries moved onto a scheduled executor that starts and stops with the plugin, so network calls never block.", result: "Both checks passed and the plugin was merged on October 23, 2026." },
+    ],
     tech: ["Java", "RuneLite API", "Gradle", "Anthropic and OpenAI-compatible APIs", "OSRS Wiki API"],
     process: ["Every kind of account data sent to the AI can be switched off, and bank data is off by default.", "Retrieved web pages are treated as reference data, not instructions.", "The lookup loop is capped, and missing data is reported as unavailable, never as zero."],
     solution: "Answers give the step, the reason, what to bring, how to start and sources, with a clearly labeled mock mode for trying it without an API key.",
-    outcomes: ["74 automated tests in the repository.", "Submitted to the RuneLite Plugin Hub for review (pull request #18432)."],
-    note: "The README notes it has not yet been verified against a logged-in game account.",
+    outcomes: [
+      "Merged into the RuneLite Plugin Hub on October 23, 2026 (pull request #18432).",
+      "Publicly installable from the Plugin Hub: 15 active installs as of December 26, 2026.",
+      "The published version (October 23, 2026) documents 44 automated tests; the current repository has 74 (checked December 26, 2026).",
+    ],
+    note: "The published version's README notes it had not yet been tested against a logged-in game account at release.",
     todo: "The code has 74 tests (checked December 26 against the latest commit); the plugin README still says 44. Update the README.",
-    links: [{ label: "Read the code on GitHub", href: "https://github.com/SSIDDIQUE2k/-osrs-coach" }, { label: "Plugin Hub submission", href: "https://github.com/runelite/plugin-hub/pull/18432" }],
+    links: [{ label: "Plugin Hub listing", href: "https://runelite.net/plugin-hub/show/osrs-coach" }, { label: "Merged pull request", href: "https://github.com/runelite/plugin-hub/pull/18432" }, { label: "Read the code on GitHub", href: "https://github.com/SSIDDIQUE2k/-osrs-coach" }],
   },
 ];
 

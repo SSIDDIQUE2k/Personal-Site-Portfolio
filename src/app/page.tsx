@@ -59,7 +59,7 @@ export default function Home() {
       <section className="pad" id="work" aria-labelledby="work-h">
         <div className="w">
           <h2 id="work-h">Work</h2>
-          <p className="sub">Websites for Brooklyn College Athletics, Brooklyn businesses and a club, software that runs Brooklyn College basketball broadcasts, an AI finance app and a Java plugin with tests.</p>
+          <p className="sub">Websites for Brooklyn College Athletics, Brooklyn businesses and a club, software used on Brooklyn College basketball broadcasts, a team-built AI finance app and a Java plugin accepted into the RuneLite Plugin Hub.</p>
           {sets.map((g) => g.items.length > 0 && (
             <div className="work-set" key={g.name}>
               <h3>{g.name}</h3>

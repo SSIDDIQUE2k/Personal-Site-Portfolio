@@ -77,7 +77,7 @@ export default async function CaseStudy({ params }: Props) {
           ))}
         </section>
       )}
-      <nav className="w next" aria-label="More work"><Link href={p.group === "production" ? "/live-production" : "/websites"}>{p.group === "production" ? "Live production" : "Website & Software Services"}</Link><Link href={`/work/${next.slug}`}>Next: {next.title}</Link></nav>
+      <nav className="w next" aria-label="More work">{p.group === "production" || p.group === "broadcast" ? <Link href="/live-production">Live production</Link> : p.group === "web" ? <Link href="/websites">Website & Software Services</Link> : <Link href="/#work">All work</Link>}<Link href={`/work/${next.slug}`}>Next: {next.title}</Link></nav>
     </article>
   );
 }

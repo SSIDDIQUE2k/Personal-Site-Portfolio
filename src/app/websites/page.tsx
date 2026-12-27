@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function Websites() {
-  const work = projects.filter((p) => p.group !== "production");
+  const work = projects.filter((p) => p.group === "web");
   return (
     <>
       <header className="top">
@@ -43,7 +43,7 @@ export default function Websites() {
 
       <section className="pad" aria-labelledby="work-h">
         <div className="w">
-          <h2 id="work-h">Work</h2>
+          <h2 id="work-h">Website work</h2>
           <div className="cards">{work.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
           <Confirm todo="No client quotes yet. Ask David and N&C for one line each, with permission to publish; nothing will be written for them." />
         </div>

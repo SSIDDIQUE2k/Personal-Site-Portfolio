@@ -31,7 +31,7 @@ export type Project = {
   title: string;
   kind: string;
   summary: string;
-  group: "production" | "web" | "software";
+  group: "production" | "web" | "broadcast" | "software";
   cover: Shot;
   phone?: Shot;
   overview: string;
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     thumb: shot("scorebug-card", "Brooklyn College scoreboard overlay states", 1000, 750),
     title: "Basketball scoreboard overlay",
     kind: "Broadcast graphics for Brooklyn College",
-    group: "software",
+    group: "broadcast",
     employer: true,
     video: { src: "/work/demo-overlay.mp4", poster: "/work/demo-overlay.jpg", caption: "Demo, 24 seconds, no sound: the overlay running on mock game data in a browser test page. Clock, a three-pointer, the bonus, a timeout, the popup bar, then the final.", demo: true },
     summary: "A redesigned on-screen basketball scoreboard for Hudl Production Truck, in Brooklyn College colors, that keeps every live data connection of the original.",
@@ -171,7 +171,7 @@ export const projects: Project[] = [
     slug: "scoreboard-ocr",
     title: "Scoreboard OCR for vMix",
     kind: "Live broadcast automation",
-    group: "software",
+    group: "broadcast",
     employer: true,
     thumb: shot("scoreocr-card", "On-screen scoreboard driven by Scoreboard OCR, over the package's illustrated test background", 1000, 750),
     video: { src: "/work/demo-ocr.mp4", poster: "/work/demo-ocr.jpg", caption: "Demo, 36 seconds, no sound: Scoreboard OCR reading a scoreboard video in real time and updating the vMix graphic. The LED board is computer-drawn for the demo; the OCR, control panel and graphic are the real package.", demo: true },
@@ -216,7 +216,7 @@ export const projects: Project[] = [
     slug: "bc-graphics",
     title: "BC Graphics: team stats, lower thirds and game intro",
     kind: "Live broadcast graphics",
-    group: "software",
+    group: "broadcast",
     employer: true,
     thumb: shot("bcg-card", "Team stats board from BC Graphics, showing a sample York at Brooklyn final", 1000, 750),
     video: { src: "/work/demo-bcg.mp4", poster: "/work/demo-bcg.jpg", caption: "Demo, 26 seconds, no sound: BC Graphics' real control page and graphics running a sample game. Team stats goes on air, a stat is changed live, then the lower third and the game intro.", demo: true },

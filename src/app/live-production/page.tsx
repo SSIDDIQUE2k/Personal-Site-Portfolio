@@ -5,7 +5,8 @@ import { Contact } from "@/components/Contact";
 import { Footage } from "@/components/Footage";
 import { BehindTheBroadcast } from "@/components/BehindTheBroadcast";
 import { Testimonials } from "@/components/Testimonials";
-import { footage, LIVE_TOPIC, liveOffer, liveServices, shown, site } from "@/lib/content";
+import { footage, LIVE_TOPIC, liveOffer, liveServices, projects, shown, site } from "@/lib/content";
+import { ProjectCard } from "@/components/ProjectCard";
 
 const offer = shown(liveOffer);
 
@@ -38,6 +39,13 @@ export default function LiveProduction() {
       </section>
 
       <BehindTheBroadcast />
+      <section className="pad" aria-labelledby="tools-h">
+        <div className="w">
+          <h2 id="tools-h">Broadcast software I built</h2>
+          <p className="sub">Tools I made for Brooklyn College basketball broadcasts, all used on air.</p>
+          <div className="cards">{projects.filter((p) => p.group === "broadcast").map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+        </div>
+      </section>
       <section className="pad" aria-labelledby="footage-h" hidden={footage.length === 0}>
         <div className="w">
           <h2 id="footage-h">More footage</h2>

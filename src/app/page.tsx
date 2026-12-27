@@ -11,7 +11,11 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const live = projects.find((p) => p.group === "production")!;
-  const built = projects.filter((p) => p.group !== "production");
+  const sets = [
+    { name: "Websites", items: projects.filter((p) => p.group === "web") },
+    { name: "Broadcast software", items: projects.filter((p) => p.group === "broadcast") },
+    { name: "Apps and tools", items: projects.filter((p) => p.group === "software") },
+  ];
   return (
     <>
       <section className="hero" aria-labelledby="headline">
@@ -54,10 +58,15 @@ export default function Home() {
 
       <section className="pad" id="work" aria-labelledby="work-h">
         <div className="w">
-          <h2 id="work-h">Websites and software</h2>
-          <p className="sub">Pages and broadcast graphics for Brooklyn College Athletics, websites for Brooklyn businesses and a club, an AI finance app and a Java plugin with tests.</p>
-          <div className="cards">{built.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
-          <p className="actions"><Link className="btn" href="/websites">Website & Software Services</Link></p>
+          <h2 id="work-h">Work</h2>
+          <p className="sub">Websites for Brooklyn College Athletics, Brooklyn businesses and a club, software that runs Brooklyn College basketball broadcasts, an AI finance app and a Java plugin with tests.</p>
+          {sets.map((g) => g.items.length > 0 && (
+            <div className="work-set" key={g.name}>
+              <h3>{g.name}</h3>
+              <div className="cards">{g.items.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+            </div>
+          ))}
+          <p className="actions"><Link className="btn" href="/websites">Website & Software Services</Link><Link className="btn" href="/live-production">Live production</Link></p>
         </div>
       </section>
 
